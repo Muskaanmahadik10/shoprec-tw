@@ -45,6 +45,13 @@ Online Retail II has all four properties.
 6. Remove guest checkouts (no customer id) from the interaction table.
 7. Remove exact duplicate lines (same invoice, code, quantity, price and customer).
 
+**Known gap in rule 4 (found in the Docker smoke test, left unfixed).** A few service lines use 5-digit codes, so
+the pattern keeps them: NEXT DAY CARRIAGE (23444, 79 lines) and PACKING CHARGE (23574, 14 lines), i.e. 93 of 776,573
+clean lines (0.01 %). Two web-shop voucher/mug codes are in the catalog with no customer lines. Fixing it would shift
+every reported number slightly and need a full re-run, so it is listed as the first data fix for a next version
+(a description deny-list on top of the code pattern). The effect on the results is negligible at this size, but
+these items can appear in search results and, rarely, in recommendations.
+
 ### Leakage audit (point-in-time features)
 
 Every feature is computed by `RecState.fit(tx, catalog, cutoff)` from rows with `ts < cutoff` only.
@@ -85,6 +92,8 @@ The result reads like keyword-stacked marketplace titles (超大購物袋紅色�
 
 - Coverage: on average 75 % of a title's content words are translated, and 38 % of titles are fully translated
   (`results/search.json → translation_coverage`).
+- Known translation bug: a number written as a word breaks the quantity pattern. "PACK OF SIX LED TEA LIGHTS"
+  becomes 入 SIX LED 小蠟燭 (1 of 4,707 titles). Left unfixed for the same reason as the service lines above.
 - Variants: a few entries deliberately use the variant characters 燭臺 / 檯燈, so the 台/臺 handling is tested in both
   directions.
 

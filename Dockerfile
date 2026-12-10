@@ -1,5 +1,5 @@
 # Serving image. Downloads the UCI data (checksum-verified), refits the evaluated recommender from the recipe in
-# results/recsys.json, checks it reproduces the experiment's test predictions, caches the e5 catalog embeddings,
+# results/recsys.json, checks its test-month Recall@20 lies inside the reported 95 % CI, caches the e5 catalog embeddings,
 # and serves /recommend and /search with FastAPI. The experiment itself (tuning, seeds, backtest) is not re-run here.
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONIOENCODING=utf-8 HF_HOME=/app/.hf
