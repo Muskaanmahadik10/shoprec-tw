@@ -1,0 +1,10 @@
+# Tests, lint, types, data contract and the load test.
+-r requirements.txt
+pandera==0.36.0
+httpx==0.29.0
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.6
+mypy==2.4.1
+pandas-stubs==3.1.2.261202
+locust==2.48.0

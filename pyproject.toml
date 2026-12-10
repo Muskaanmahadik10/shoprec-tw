@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shoprec"
+version = "0.1.0"
+description = "Two-stage product recommendation (ALS/EASE candidates + LightGBM LambdaRank) and hybrid zh-TW/English product search on public retail data, with forward-in-time evaluation, bootstrap CIs, an A/B test design and a FastAPI service."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Muskaan Mahadik" }]
+
+[tool.setuptools.packages.find]
+include = ["shoprec*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::RuntimeWarning:implicit"]
+
+[tool.coverage.run]
+source = ["shoprec"]
+omit = ["shoprec/loadtest.py"]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+exclude = ["tests/", "loadtest/"]
