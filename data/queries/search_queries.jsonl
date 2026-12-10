@@ -1,0 +1,143 @@
+{"q": "紅色復古圓點超大購物袋", "lang": "zh", "type": "exact", "must": ["JUMBO (BAG|SHOPPER)", "RED", "RETROSPOT"], "family": ["JUMBO (BAG|SHOPPER)"]}
+{"q": "白色吊掛愛心燭台", "lang": "zh", "type": "exact", "must": ["WHITE", "HEART", "T-LIGHT HOLDER"], "family": ["T-LIGHT HOLDER"]}
+{"q": "午餐袋 太空男孩", "lang": "zh", "type": "synonym", "must": ["LUNCH BAG", "SPACEBOY"], "family": ["LUNCH BAG"]}
+{"q": "熱水袋", "lang": "zh", "type": "exact", "must": ["HOT WATER BOTTLE"], "family": null}
+{"q": "暖水袋", "lang": "zh", "type": "synonym", "must": ["HOT WATER BOTTLE"], "family": null}
+{"q": "骷髏熱水袋", "lang": "zh", "type": "attribute", "must": ["SKULL", "HOT WATER BOTTLE"], "family": ["HOT WATER BOTTLE"]}
+{"q": "粉紅色鬧鐘", "lang": "zh", "type": "attribute", "must": ["ALARM CLOCK", "PINK"], "family": ["ALARM CLOCK"]}
+{"q": "紅色鬧鐘", "lang": "zh", "type": "attribute", "must": ["ALARM CLOCK", "RED"], "family": ["ALARM CLOCK"]}
+{"q": "鬧鐘", "lang": "zh", "type": "exact", "must": ["ALARM CLOCK"], "family": null}
+{"q": "便當盒", "lang": "zh", "type": "exact", "must": ["LUNCH BOX"], "family": null}
+{"q": "午餐盒", "lang": "zh", "type": "synonym", "must": ["LUNCH BOX"], "family": null}
+{"q": "恐龍便當盒", "lang": "zh", "type": "attribute", "must": ["LUNCH BOX", "DINOSAUR"], "family": ["LUNCH BOX"]}
+{"q": "門墊", "lang": "zh", "type": "exact", "must": ["DOORMAT|DOOR MAT"], "family": null}
+{"q": "腳踏墊", "lang": "zh", "type": "synonym", "must": ["DOORMAT|DOOR MAT"], "family": null}
+{"q": "英國國旗地墊", "lang": "zh", "type": "synonym", "must": ["DOORMAT|DOOR MAT", "UNION (FLAG|JACK)"], "family": ["DOORMAT|DOOR MAT"]}
+{"q": "甜蜜的家 門墊", "lang": "zh", "type": "attribute", "must": ["DOORMAT", "HOME SWEET HOME"], "family": ["DOORMAT"]}
+{"q": "三層蛋糕架", "lang": "zh", "type": "attribute", "must": ["CAKE ?STAND", "3 TIER"], "family": ["CAKE ?STAND"]}
+{"q": "下午茶點心架", "lang": "zh", "type": "synonym", "must": ["CAKE ?STAND"], "family": null}
+{"q": "三層蛋糕臺", "lang": "zh", "type": "variant", "must": ["CAKE ?STAND", "3 TIER"], "family": ["CAKE ?STAND"]}
+{"q": "燭臺", "lang": "zh", "type": "variant", "must": ["T-LIGHT HOLDER|CANDLE ?HOLDER|CANDLESTICK|T-LIGHT HLDR"], "family": null}
+{"q": "愛心燭臺", "lang": "zh", "type": "variant", "must": ["HEART", "T-LIGHT HOLDER|CANDLE ?HOLDER|CANDLESTICK"], "family": ["T-LIGHT HOLDER|CANDLE ?HOLDER|CANDLESTICK"]}
+{"q": "琺瑯蠟燭台", "lang": "zh", "type": "variant", "must": ["ENAMEL", "CANDLE ?HOLDER|CANDLESTICK|T-LIGHT HOLDER"], "family": ["CANDLE ?HOLDER|CANDLESTICK|T-LIGHT HOLDER"]}
+{"q": "鋅製燭台", "lang": "zh", "type": "exact", "must": ["ZINC", "T-LIGHT HOLDER"], "family": ["T-LIGHT HOLDER"]}
+{"q": "復古圓點檯燈", "lang": "zh", "type": "exact", "must": ["RETROSPOT", "LAMP"], "family": ["LAMP"]}
+{"q": "台燈", "lang": "zh", "type": "variant", "must": ["LAMP\\b"], "family": null}
+{"q": "兔子小夜燈", "lang": "zh", "type": "exact", "must": ["RABBIT", "NIGHT LIGHT"], "family": ["NIGHT LIGHT"]}
+{"q": "夜燈", "lang": "zh", "type": "synonym", "must": ["NIGHT LIGHT"], "family": null}
+{"q": "抱枕套", "lang": "zh", "type": "exact", "must": ["CUSHION ?COVER"], "family": null}
+{"q": "靠枕套 英國國旗", "lang": "zh", "type": "synonym", "must": ["CUSHION ?COVER", "UNION (FLAG|JACK)"], "family": ["CUSHION ?COVER"]}
+{"q": "雨傘", "lang": "zh", "type": "exact", "must": ["UMBRELLA"], "family": null}
+{"q": "小孩雨傘", "lang": "zh", "type": "synonym", "must": ["UMBRELLA", "CHILD"], "family": ["UMBRELLA"]}
+{"q": "摺疊傘", "lang": "zh", "type": "synonym", "must": ["FOLDING UMBRELLA"], "family": ["UMBRELLA"]}
+{"q": "陽傘", "lang": "zh", "type": "synonym", "must": ["PARASOL"], "family": null}
+{"q": "愛德華風黑色洋傘", "lang": "zh", "type": "attribute", "must": ["EDWARDIAN PARASOL", "BLACK"], "family": ["PARASOL"]}
+{"q": "馬克杯", "lang": "zh", "type": "exact", "must": ["MUG"], "family": null}
+{"q": "紅色復古圓點馬克杯", "lang": "zh", "type": "attribute", "must": ["RED RETROSPOT", "MUG"], "family": ["MUG"]}
+{"q": "茶杯茶碟", "lang": "zh", "type": "exact", "must": ["TEA ?CUP AND SAUCER"], "family": null}
+{"q": "綠色茶杯", "lang": "zh", "type": "attribute", "must": ["GREEN", "TEA ?CUP"], "family": ["TEA ?CUP"]}
+{"q": "陶瓷茶具組", "lang": "zh", "type": "exact", "must": ["TEA SET"], "family": null}
+{"q": "相框", "lang": "zh", "type": "exact", "must": ["FRAME"], "family": null}
+{"q": "相片框 白色", "lang": "zh", "type": "synonym", "must": ["FRAME", "WHITE"], "family": ["FRAME"]}
+{"q": "愛心黑板", "lang": "zh", "type": "attribute", "must": ["HEART", "CHALKBOARD"], "family": ["CHALKBOARD"]}
+{"q": "小黑板", "lang": "zh", "type": "synonym", "must": ["CHALKBOARD"], "family": null}
+{"q": "鑰匙圈", "lang": "zh", "type": "exact", "must": ["KEYRING|KEY FOB"], "family": null}
+{"q": "暖手寶", "lang": "zh", "type": "exact", "must": ["HAND WARMER"], "family": null}
+{"q": "貓頭鷹暖暖包", "lang": "zh", "type": "synonym", "must": ["HAND WARMER", "OWL"], "family": ["HAND WARMER"]}
+{"q": "存錢筒", "lang": "zh", "type": "exact", "must": ["MONEY (BOX|BANK)|PIGGY BANK"], "family": null}
+{"q": "撲滿", "lang": "zh", "type": "synonym", "must": ["MONEY (BOX|BANK)|PIGGY BANK"], "family": null}
+{"q": "蛋糕紙杯", "lang": "zh", "type": "exact", "must": ["CAKE CASES"], "family": null}
+{"q": "杯子蛋糕紙模 恐龍", "lang": "zh", "type": "synonym", "must": ["CAKE CASES", "DINOSAUR"], "family": ["CAKE CASES"]}
+{"q": "聖誕紙巾", "lang": "zh", "type": "exact", "must": ["NAPKINS", "CHRISTMAS"], "family": ["NAPKINS"]}
+{"q": "派對三角旗", "lang": "zh", "type": "exact", "must": ["BUNTING"], "family": null}
+{"q": "生日彩旗", "lang": "zh", "type": "synonym", "must": ["BIRTHDAY BUNTING"], "family": ["BUNTING"]}
+{"q": "掛鉤", "lang": "zh", "type": "variant", "must": ["HOOK"], "family": null}
+{"q": "掛鐘", "lang": "zh", "type": "exact", "must": ["WALL CLOCK"], "family": null}
+{"q": "紅色餐館掛鐘", "lang": "zh", "type": "attribute", "must": ["RED DINER WALL CLOCK"], "family": ["WALL CLOCK"]}
+{"q": "擦碗布", "lang": "zh", "type": "exact", "must": ["TEA TOWEL"], "family": null}
+{"q": "兒童圍裙", "lang": "zh", "type": "exact", "must": ["CHILD", "APRON"], "family": ["APRON"]}
+{"q": "愛心餅乾模", "lang": "zh", "type": "attribute", "must": ["HEART", "COOKIE CUTTER"], "family": ["COOKIE CUTTER"]}
+{"q": "藤編愛心 大號", "lang": "zh", "type": "attribute", "must": ["WICKER", "HEART", "LARGE"], "family": ["WICKER", "HEART"]}
+{"q": "野餐籃", "lang": "zh", "type": "exact", "must": ["PICNIC BASKET"], "family": ["PICNIC"]}
+{"q": "保冷野餐袋", "lang": "zh", "type": "synonym", "must": ["PICNIC BAG"], "family": ["PICNIC"]}
+{"q": "食譜盒", "lang": "zh", "type": "exact", "must": ["RECIPE BOX"], "family": null}
+{"q": "琺瑯麵包盒", "lang": "zh", "type": "exact", "must": ["ENAMEL", "BREAD BIN"], "family": ["BREAD BIN"]}
+{"q": "澆花器", "lang": "zh", "type": "synonym", "must": ["WATERING CAN"], "family": null}
+{"q": "OK繃", "lang": "mixed", "type": "exact", "must": ["PLASTERS"], "family": null}
+{"q": "急救貼 鐵盒", "lang": "zh", "type": "synonym", "must": ["PLASTERS"], "family": null}
+{"q": "收納罐", "lang": "zh", "type": "exact", "must": ["STORAGE JAR"], "family": null}
+{"q": "紅色复古圆点午餐袋", "lang": "zh", "type": "simplified", "must": ["LUNCH BAG", "RED RETROSPOT"], "family": ["LUNCH BAG"]}
+{"q": "热水袋 爱心", "lang": "zh", "type": "simplified", "must": ["HOT WATER BOTTLE", "HEART"], "family": ["HOT WATER BOTTLE"]}
+{"q": "闹钟 绿色", "lang": "zh", "type": "simplified", "must": ["ALARM CLOCK", "GREEN"], "family": ["ALARM CLOCK"]}
+{"q": "门垫", "lang": "zh", "type": "simplified", "must": ["DOORMAT|DOOR MAT"], "family": null}
+{"q": "蛋糕架 三层", "lang": "zh", "type": "simplified", "must": ["CAKE ?STAND", "3 TIER"], "family": ["CAKE ?STAND"]}
+{"q": "钥匙扣", "lang": "zh", "type": "simplified", "must": ["KEYRING|KEY FOB"], "family": null}
+{"q": "餐巾纸 草莓", "lang": "zh", "type": "simplified", "must": ["NAPKINS", "STRAWBERRY"], "family": ["NAPKINS"]}
+{"q": "鬧中 紅色", "lang": "zh", "type": "typo", "must": ["ALARM CLOCK", "RED"], "family": ["ALARM CLOCK"]}
+{"q": "熱水代", "lang": "zh", "type": "typo", "must": ["HOT WATER BOTTLE"], "family": null}
+{"q": "報枕套", "lang": "zh", "type": "typo", "must": ["CUSHION ?COVER"], "family": null}
+{"q": "便當和 骷髏", "lang": "zh", "type": "typo", "must": ["LUNCH BOX", "SKULL"], "family": ["LUNCH BOX"]}
+{"q": "燭抬 吊掛", "lang": "zh", "type": "typo", "must": ["HANGING", "T-LIGHT HOLDER|CANDLE ?HOLDER"], "family": ["T-LIGHT HOLDER|CANDLE ?HOLDER"]}
+{"q": "ＬＵＮＣＨ　ＢＡＧ　紅色", "lang": "mixed", "type": "fullwidth", "must": ["LUNCH BAG", "RED"], "family": ["LUNCH BAG"]}
+{"q": "７２入蛋糕紙杯", "lang": "zh", "type": "fullwidth", "must": ["72", "CAKE CASES"], "family": ["CAKE CASES"]}
+{"q": "３層蛋糕架", "lang": "zh", "type": "fullwidth", "must": ["CAKE ?STAND", "3 TIER"], "family": ["CAKE ?STAND"]}
+{"q": "８５１２３Ａ", "lang": "en", "type": "fullwidth", "must": ["\\b85123A\\b"], "family": null}
+{"q": "ＪＵＭＢＯ　ＢＡＧ　草莓", "lang": "mixed", "type": "fullwidth", "must": ["JUMBO BAG", "STRAWBERRY"], "family": ["JUMBO BAG"]}
+{"q": "２０入紙巾", "lang": "zh", "type": "fullwidth", "must": ["20", "NAPKINS"], "family": ["NAPKINS"]}
+{"q": "retrospot 便當盒", "lang": "mixed", "type": "mixed", "must": ["LUNCH BOX", "RETROSPOT"], "family": ["LUNCH BOX"]}
+{"q": "spaceboy 午餐袋", "lang": "mixed", "type": "mixed", "must": ["LUNCH BAG", "SPACEBOY"], "family": ["LUNCH BAG"]}
+{"q": "jumbo bag 貓頭鷹", "lang": "mixed", "type": "mixed", "must": ["JUMBO BAG", "OWL"], "family": ["JUMBO BAG"]}
+{"q": "regency 茶杯 粉紅", "lang": "mixed", "type": "mixed", "must": ["REGENCY", "TEA ?CUP", "PINK"], "family": ["TEA ?CUP"]}
+{"q": "union jack 抱枕套", "lang": "mixed", "type": "mixed", "must": ["UNION (JACK|FLAG)", "CUSHION ?COVER"], "family": ["CUSHION ?COVER"]}
+{"q": "LED 小夜燈", "lang": "mixed", "type": "mixed", "must": ["LED", "NIGHT LIGHT"], "family": ["NIGHT LIGHT"]}
+{"q": "bakelike 鬧鐘 橘色", "lang": "mixed", "type": "mixed", "must": ["ALARM CLOCK", "ORANGE"], "family": ["ALARM CLOCK"]}
+{"q": "keep calm 熱水袋", "lang": "mixed", "type": "mixed", "must": ["HOT WATER BOTTLE", "KEEP CALM"], "family": ["HOT WATER BOTTLE"]}
+{"q": "jumbo bag red retrospot", "lang": "en", "type": "exact", "must": ["JUMBO BAG", "RED RETROSPOT"], "family": ["JUMBO BAG"]}
+{"q": "white hanging heart t-light holder", "lang": "en", "type": "exact", "must": ["WHITE HANGING HEART T-LIGHT HOLDER"], "family": ["T-LIGHT HOLDER"]}
+{"q": "hot water bottle", "lang": "en", "type": "exact", "must": ["HOT WATER BOTTLE"], "family": null}
+{"q": "alarm clock pink", "lang": "en", "type": "attribute", "must": ["ALARM CLOCK", "PINK"], "family": ["ALARM CLOCK"]}
+{"q": "ivory alarm clock", "lang": "en", "type": "attribute", "must": ["ALARM CLOCK", "IVORY"], "family": ["ALARM CLOCK"]}
+{"q": "lunch box", "lang": "en", "type": "exact", "must": ["LUNCH BOX"], "family": null}
+{"q": "dinosaur lunch box", "lang": "en", "type": "attribute", "must": ["LUNCH BOX", "DINOSAUR"], "family": ["LUNCH BOX"]}
+{"q": "doormat union flag", "lang": "en", "type": "exact", "must": ["DOORMAT", "UNION (FLAG|JACK)"], "family": ["DOORMAT"]}
+{"q": "welcome mat", "lang": "en", "type": "synonym", "must": ["DOORMAT|DOOR MAT"], "family": null}
+{"q": "3 tier cake stand", "lang": "en", "type": "attribute", "must": ["CAKE ?STAND", "3 TIER"], "family": ["CAKE ?STAND"]}
+{"q": "afternoon tea stand", "lang": "en", "type": "synonym", "must": ["CAKE ?STAND"], "family": null}
+{"q": "candle holder", "lang": "en", "type": "exact", "must": ["T-LIGHT HOLDER|CANDLE ?HOLDER|CANDLESTICK|T-LIGHT HLDR"], "family": null}
+{"q": "tealight holder zinc", "lang": "en", "type": "synonym", "must": ["ZINC", "T-LIGHT HOLDER"], "family": ["T-LIGHT HOLDER"]}
+{"q": "night light", "lang": "en", "type": "exact", "must": ["NIGHT LIGHT"], "family": null}
+{"q": "cushion cover", "lang": "en", "type": "exact", "must": ["CUSHION ?COVER"], "family": null}
+{"q": "pillow case", "lang": "en", "type": "synonym", "must": ["CUSHION ?COVER"], "family": null}
+{"q": "kids umbrella", "lang": "en", "type": "synonym", "must": ["UMBRELLA", "CHILD"], "family": ["UMBRELLA"]}
+{"q": "red retrospot umbrella", "lang": "en", "type": "attribute", "must": ["RED RETROSPOT", "UMBRELLA"], "family": ["UMBRELLA"]}
+{"q": "coffee mug", "lang": "en", "type": "exact", "must": ["MUG"], "family": null}
+{"q": "teacup and saucer", "lang": "en", "type": "exact", "must": ["TEA ?CUP AND SAUCER"], "family": null}
+{"q": "photo frame", "lang": "en", "type": "exact", "must": ["FRAME"], "family": null}
+{"q": "slate chalkboard heart", "lang": "en", "type": "attribute", "must": ["HEART", "CHALKBOARD"], "family": ["CHALKBOARD"]}
+{"q": "hand warmer owl", "lang": "en", "type": "attribute", "must": ["HAND WARMER", "OWL"], "family": ["HAND WARMER"]}
+{"q": "piggy bank", "lang": "en", "type": "synonym", "must": ["MONEY (BOX|BANK)|PIGGY BANK"], "family": null}
+{"q": "cupcake cases", "lang": "en", "type": "synonym", "must": ["CAKE CASES"], "family": null}
+{"q": "christmas napkins", "lang": "en", "type": "exact", "must": ["NAPKINS", "CHRISTMAS"], "family": ["NAPKINS"]}
+{"q": "party bunting", "lang": "en", "type": "exact", "must": ["BUNTING"], "family": null}
+{"q": "diner wall clock blue", "lang": "en", "type": "attribute", "must": ["BLUE DINER WALL CLOCK"], "family": ["WALL CLOCK"]}
+{"q": "kitchen towels", "lang": "en", "type": "synonym", "must": ["TEA TOWEL"], "family": null}
+{"q": "heart cookie cutters", "lang": "en", "type": "attribute", "must": ["HEART", "COOKIE CUTTER"], "family": ["COOKIE CUTTER"]}
+{"q": "picnic basket", "lang": "en", "type": "exact", "must": ["PICNIC BASKET"], "family": ["PICNIC"]}
+{"q": "band aids tin", "lang": "en", "type": "synonym", "must": ["PLASTERS"], "family": null}
+{"q": "watering can", "lang": "en", "type": "exact", "must": ["WATERING CAN"], "family": null}
+{"q": "jumbo bga red", "lang": "en", "type": "typo", "must": ["JUMBO BAG", "RED"], "family": ["JUMBO BAG"]}
+{"q": "retrospt lunch bag", "lang": "en", "type": "typo", "must": ["LUNCH BAG", "RETROSPOT"], "family": ["LUNCH BAG"]}
+{"q": "doormatt", "lang": "en", "type": "typo", "must": ["DOORMAT|DOOR MAT"], "family": null}
+{"q": "hot water botle", "lang": "en", "type": "typo", "must": ["HOT WATER BOTTLE"], "family": null}
+{"q": "alarm clok red", "lang": "en", "type": "typo", "must": ["ALARM CLOCK", "RED"], "family": ["ALARM CLOCK"]}
+{"q": "chalkbord", "lang": "en", "type": "typo", "must": ["CHALKBOARD"], "family": null}
+{"q": "85099B", "lang": "en", "type": "code", "must": ["\\b85099B\\b"], "family": null}
+{"q": "22423", "lang": "en", "type": "code", "must": ["\\b22423\\b"], "family": null}
+{"q": "行動電源", "lang": "zh", "type": "null", "must": [], "family": null}
+{"q": "充電寶", "lang": "zh", "type": "null", "must": [], "family": null}
+{"q": "藍牙耳機", "lang": "zh", "type": "null", "must": [], "family": null}
+{"q": "iphone 手機殼", "lang": "mixed", "type": "null", "must": [], "family": null}
+{"q": "電競椅", "lang": "zh", "type": "null", "must": [], "family": null}
+{"q": "noise cancelling headphones", "lang": "en", "type": "null", "must": [], "family": null}
+{"q": "laptop sleeve 15 inch", "lang": "en", "type": "null", "must": [], "family": null}
+{"q": "掃地機器人", "lang": "zh", "type": "null", "must": [], "family": null}
