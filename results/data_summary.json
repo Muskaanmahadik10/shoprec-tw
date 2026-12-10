@@ -1,0 +1,19 @@
+{
+  "raw_lines": 1044848,
+  "removed: cancellations (invoice starts with C)": 19165,
+  "removed: non-positive quantity": 3393,
+  "removed: non-positive price": 2636,
+  "removed: non-product codes (postage, fees, vouchers, tests)": 4709,
+  "removed: guest checkouts (no customer id)": 226758,
+  "removed: codes without a usable description": 0,
+  "removed: exact duplicate lines": 11614,
+  "clean_lines": 776573,
+  "customers": 5852,
+  "items_in_catalog": 4707,
+  "items_bought_by_customers": 4619,
+  "invoices": 36594,
+  "first_ts": "2009-12-01 07:45:00",
+  "last_ts": "2011-12-09 12:50:00",
+  "zip_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "xlsx_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+}

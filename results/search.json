@@ -1,0 +1,5921 @@
+{
+  "encoder": "intfloat/multilingual-e5-small",
+  "k": 10,
+  "n_queries": {
+    "dev": 48,
+    "test": 95,
+    "by_lang_test": {
+      "zh": 58,
+      "en": 30,
+      "mixed": 7
+    },
+    "by_type_test": {
+      "exact": 24,
+      "synonym": 23,
+      "attribute": 17,
+      "typo": 7,
+      "simplified": 5,
+      "mixed": 5,
+      "null": 5,
+      "fullwidth": 4,
+      "variant": 3,
+      "code": 2
+    }
+  },
+  "qrels_total": {
+    "grade2": 1803,
+    "grade1": 1704
+  },
+  "translation_coverage": {
+    "mean": 0.7534098151688974,
+    "fully_translated_share": 0.3830465264499681
+  },
+  "tuned": {
+    "tau": 0.76,
+    "fusion": "convex",
+    "alpha": 0.6,
+    "dev_ndcg": 0.8950229829644005,
+    "dev_zero_result": 0.0,
+    "dev_null_empty": 0.0,
+    "dense_dev_ndcg": 0.8312919332301435
+  },
+  "tuning_grid": [
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.0,
+      "dev_ndcg": 0.8312919332301435,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.1,
+      "dev_ndcg": 0.8602599706111608,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.2,
+      "dev_ndcg": 0.8812364639594462,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.3,
+      "dev_ndcg": 0.8911489198189595,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.4,
+      "dev_ndcg": 0.8904951589942051,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.5,
+      "dev_ndcg": 0.8929275876370559,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.6,
+      "dev_ndcg": 0.8950229829644005,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.7,
+      "dev_ndcg": 0.8898859569054328,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.8,
+      "dev_ndcg": 0.8845422977518322,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 0.9,
+      "dev_ndcg": 0.8776804791673799,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "convex",
+      "alpha": 1.0,
+      "dev_ndcg": 0.8300348113590555,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.76,
+      "fusion": "rrf",
+      "alpha": NaN,
+      "dev_ndcg": 0.8613802269262844,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.0,
+      "dev_ndcg": 0.837351270023243,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.1,
+      "dev_ndcg": 0.8626474346641686,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.2,
+      "dev_ndcg": 0.8817110090115063,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.3,
+      "dev_ndcg": 0.8899909491482564,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.4,
+      "dev_ndcg": 0.8920257660178259,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.5,
+      "dev_ndcg": 0.894420955434599,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.6,
+      "dev_ndcg": 0.8936071833633382,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.7,
+      "dev_ndcg": 0.8895673760945866,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.8,
+      "dev_ndcg": 0.8838469459592398,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 0.9,
+      "dev_ndcg": 0.8786167733715899,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "convex",
+      "alpha": 1.0,
+      "dev_ndcg": 0.8349257394990129,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.78,
+      "fusion": "rrf",
+      "alpha": NaN,
+      "dev_ndcg": 0.8776090602908491,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8312919332301435
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.0,
+      "dev_ndcg": 0.8389109794369536,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.1,
+      "dev_ndcg": 0.856595947690513,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.2,
+      "dev_ndcg": 0.8751138337194422,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.3,
+      "dev_ndcg": 0.8854053027565418,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.4,
+      "dev_ndcg": 0.8887502449363026,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.5,
+      "dev_ndcg": 0.8893232598331634,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.6,
+      "dev_ndcg": 0.8895753659503409,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.7,
+      "dev_ndcg": 0.8904768397259298,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.8,
+      "dev_ndcg": 0.8829142884132197,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 0.9,
+      "dev_ndcg": 0.8793332205810571,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "convex",
+      "alpha": 1.0,
+      "dev_ndcg": 0.8640685385738812,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.8,
+      "fusion": "rrf",
+      "alpha": NaN,
+      "dev_ndcg": 0.881075195097152,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.0,
+      "dense_dev_ndcg": 0.8265930381387122
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.0,
+      "dev_ndcg": 0.8341628422983969,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.1,
+      "dev_ndcg": 0.8473229408384115,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.2,
+      "dev_ndcg": 0.8593141828248095,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.3,
+      "dev_ndcg": 0.8726707126239963,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.4,
+      "dev_ndcg": 0.8759051703025019,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.5,
+      "dev_ndcg": 0.8793010067236614,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.6,
+      "dev_ndcg": 0.8803022968102275,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.7,
+      "dev_ndcg": 0.8837316449999003,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.8,
+      "dev_ndcg": 0.8758609168038387,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 0.9,
+      "dev_ndcg": 0.8704160003375813,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "convex",
+      "alpha": 1.0,
+      "dev_ndcg": 0.8620757482931846,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.82,
+      "fusion": "rrf",
+      "alpha": NaN,
+      "dev_ndcg": 0.8717564654374117,
+      "dev_zero_result": 0.0,
+      "dev_null_empty": 0.3333333333333333,
+      "dense_dev_ndcg": 0.7897716144551384
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.0,
+      "dev_ndcg": 0.7994097163124964,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.1,
+      "dev_ndcg": 0.8127649621491245,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.2,
+      "dev_ndcg": 0.8204934408393202,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.3,
+      "dev_ndcg": 0.8292606733968108,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.4,
+      "dev_ndcg": 0.8338013073346717,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.5,
+      "dev_ndcg": 0.8411782492146436,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.6,
+      "dev_ndcg": 0.8418795526077266,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.7,
+      "dev_ndcg": 0.8448184455513758,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.8,
+      "dev_ndcg": 0.8398161889735823,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 0.9,
+      "dev_ndcg": 0.8324665280043687,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "convex",
+      "alpha": 1.0,
+      "dev_ndcg": 0.8214533607666527,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.84,
+      "fusion": "rrf",
+      "alpha": NaN,
+      "dev_ndcg": 0.8342866466107565,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 0.6666666666666666,
+      "dense_dev_ndcg": 0.6704052980261447
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.0,
+      "dev_ndcg": 0.809710867735714,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.1,
+      "dev_ndcg": 0.815788875712831,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.2,
+      "dev_ndcg": 0.8207969367798947,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.3,
+      "dev_ndcg": 0.828543744571559,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.4,
+      "dev_ndcg": 0.830355948910308,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.5,
+      "dev_ndcg": 0.8364814584589616,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.6,
+      "dev_ndcg": 0.8385487621132152,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.7,
+      "dev_ndcg": 0.8407513082692609,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.8,
+      "dev_ndcg": 0.8420566898545547,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 0.9,
+      "dev_ndcg": 0.8321022249182674,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "convex",
+      "alpha": 1.0,
+      "dev_ndcg": 0.8252205823402397,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.86,
+      "fusion": "rrf",
+      "alpha": NaN,
+      "dev_ndcg": 0.8337371510456658,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.6059939543857737
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.0,
+      "dev_ndcg": 0.8002970713154096,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.1,
+      "dev_ndcg": 0.8043134482028438,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.2,
+      "dev_ndcg": 0.8054269216014338,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.3,
+      "dev_ndcg": 0.8126701345434175,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.4,
+      "dev_ndcg": 0.8155625478086675,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.5,
+      "dev_ndcg": 0.8173381972745062,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.6,
+      "dev_ndcg": 0.8161759565909011,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.7,
+      "dev_ndcg": 0.82124514285379,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.8,
+      "dev_ndcg": 0.8228502945906319,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 0.9,
+      "dev_ndcg": 0.8179587874810544,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "convex",
+      "alpha": 1.0,
+      "dev_ndcg": 0.8108007572433522,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    },
+    {
+      "tau": 0.88,
+      "fusion": "rrf",
+      "alpha": NaN,
+      "dev_ndcg": 0.8154487057163861,
+      "dev_zero_result": 0.044444444444444446,
+      "dev_null_empty": 1.0,
+      "dense_dev_ndcg": 0.4672186097828631
+    }
+  ],
+  "systems": {
+    "bm25": {
+      "ndcg": {
+        "mean": 0.733412712483042,
+        "lo": 0.6662149885835676,
+        "hi": 0.798069659207819
+      },
+      "mrr": {
+        "mean": 0.8279320987654321,
+        "lo": 0.7519984567901234,
+        "hi": 0.8972299382716049
+      },
+      "zero_result_rate": 0.06666666666666667,
+      "family_confusion_rate": 0.03571428571428571,
+      "null_correctly_empty": 0.8,
+      "n_queries": 90,
+      "n_null": 5,
+      "by_lang": {
+        "en": {
+          "ndcg": 0.7223008241125956,
+          "lo": 0.608461356327016,
+          "hi": 0.8317301983899097,
+          "mrr": 0.8165708812260536,
+          "n": 29
+        },
+        "mixed": {
+          "ndcg": 0.8276164128258104,
+          "lo": 0.6369810184645461,
+          "hi": 0.9604310043053015,
+          "mrr": 0.8571428571428571,
+          "n": 7
+        },
+        "zh": {
+          "ndcg": 0.727168617304219,
+          "lo": 0.6300973715166749,
+          "hi": 0.8157161819358588,
+          "mrr": 0.8302469135802469,
+          "n": 54
+        }
+      },
+      "by_type": {
+        "attribute": {
+          "ndcg": 0.9022587738335792,
+          "lo": 0.8338399996924218,
+          "hi": 0.9615961867020387,
+          "mrr": 1.0,
+          "n": 17
+        },
+        "code": {
+          "ndcg": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "mrr": 1.0,
+          "n": 2
+        },
+        "exact": {
+          "ndcg": 0.8878773549639704,
+          "lo": 0.8099958087826149,
+          "hi": 0.9544500329722574,
+          "mrr": 1.0,
+          "n": 24
+        },
+        "fullwidth": {
+          "ndcg": 0.8937950495875143,
+          "lo": 0.8023532801212816,
+          "hi": 0.97248852921274,
+          "mrr": 1.0,
+          "n": 4
+        },
+        "mixed": {
+          "ndcg": 0.8062442740575315,
+          "lo": 0.5393547219517616,
+          "hi": 0.961492849400863,
+          "mrr": 0.8,
+          "n": 5
+        },
+        "simplified": {
+          "ndcg": 0.6901727018389023,
+          "lo": 0.4602066120818013,
+          "hi": 0.9201387915960035,
+          "mrr": 0.9,
+          "n": 5
+        },
+        "synonym": {
+          "ndcg": 0.3774259864056224,
+          "lo": 0.24325115282216775,
+          "hi": 0.5270512399524543,
+          "mrr": 0.4740338164251207,
+          "n": 23
+        },
+        "typo": {
+          "ndcg": 0.8257332462495818,
+          "lo": 0.6937436557674252,
+          "hi": 0.9499113234779183,
+          "mrr": 0.8730158730158729,
+          "n": 7
+        },
+        "variant": {
+          "ndcg": 0.6138309867530064,
+          "lo": 0.0,
+          "hi": 1.0,
+          "mrr": 0.6666666666666666,
+          "n": 3
+        }
+      },
+      "p50_ms": 0.2810000005410984
+    },
+    "dense": {
+      "ndcg": {
+        "mean": 0.7444365556100605,
+        "lo": 0.6902251029415563,
+        "hi": 0.7958164121266139
+      },
+      "mrr": {
+        "mean": 0.9013227513227513,
+        "lo": 0.8439021164021163,
+        "hi": 0.9510714285714287
+      },
+      "zero_result_rate": 0.0,
+      "family_confusion_rate": 0.0,
+      "null_correctly_empty": 0.0,
+      "n_queries": 90,
+      "n_null": 5,
+      "by_lang": {
+        "en": {
+          "ndcg": 0.6798748609856043,
+          "lo": 0.5661039933164308,
+          "hi": 0.7873866550875447,
+          "mrr": 0.8210180623973727,
+          "n": 29
+        },
+        "mixed": {
+          "ndcg": 0.7986880766782155,
+          "lo": 0.6678918748672981,
+          "hi": 0.9174133829483525,
+          "mrr": 1.0,
+          "n": 7
+        },
+        "zh": {
+          "ndcg": 0.7720759722143596,
+          "lo": 0.6994347055466448,
+          "hi": 0.8434060111924077,
+          "mrr": 0.931657848324515,
+          "n": 54
+        }
+      },
+      "by_type": {
+        "attribute": {
+          "ndcg": 0.8173481940487576,
+          "lo": 0.7411783461320911,
+          "hi": 0.883029791633067,
+          "mrr": 0.9705882352941176,
+          "n": 17
+        },
+        "code": {
+          "ndcg": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "mrr": 0.0,
+          "n": 2
+        },
+        "exact": {
+          "ndcg": 0.8530943964966125,
+          "lo": 0.766973048132824,
+          "hi": 0.9336856484838956,
+          "mrr": 0.9791666666666666,
+          "n": 24
+        },
+        "fullwidth": {
+          "ndcg": 0.783392657165476,
+          "lo": 0.6477905921487213,
+          "hi": 0.9189947221822309,
+          "mrr": 0.875,
+          "n": 4
+        },
+        "mixed": {
+          "ndcg": 0.7852330212043046,
+          "lo": 0.617403770569865,
+          "hi": 0.9164377429065025,
+          "mrr": 1.0,
+          "n": 5
+        },
+        "simplified": {
+          "ndcg": 0.7047055690474205,
+          "lo": 0.5175324909537075,
+          "hi": 0.8918786471411337,
+          "mrr": 1.0,
+          "n": 5
+        },
+        "synonym": {
+          "ndcg": 0.5971843194182022,
+          "lo": 0.45723555308304686,
+          "hi": 0.7399065657299914,
+          "mrr": 0.7660455486542443,
+          "n": 23
+        },
+        "typo": {
+          "ndcg": 0.8534792736466577,
+          "lo": 0.7112995245163608,
+          "hi": 0.9619505794265301,
+          "mrr": 1.0,
+          "n": 7
+        },
+        "variant": {
+          "ndcg": 0.7790824493640304,
+          "lo": 0.40350157154648025,
+          "hi": 1.0,
+          "mrr": 1.0,
+          "n": 3
+        }
+      },
+      "p50_ms": 25.652299998910166
+    },
+    "hybrid": {
+      "ndcg": {
+        "mean": 0.8233291458797336,
+        "lo": 0.7641241542751083,
+        "hi": 0.8760197073231645
+      },
+      "mrr": {
+        "mean": 0.9077777777777777,
+        "lo": 0.8511018518518518,
+        "hi": 0.9559629629629629
+      },
+      "zero_result_rate": 0.0,
+      "family_confusion_rate": 0.011111111111111112,
+      "null_correctly_empty": 0.0,
+      "n_queries": 90,
+      "n_null": 5,
+      "by_lang": {
+        "en": {
+          "ndcg": 0.83774767604993,
+          "lo": 0.742252743711498,
+          "hi": 0.9274964404204415,
+          "mrr": 0.896551724137931,
+          "n": 29
+        },
+        "mixed": {
+          "ndcg": 0.8685808814678417,
+          "lo": 0.7225073064479366,
+          "hi": 0.9710117850275148,
+          "mrr": 0.9285714285714286,
+          "n": 7
+        },
+        "zh": {
+          "ndcg": 0.8097198954343182,
+          "lo": 0.7245972118678163,
+          "hi": 0.8853088344594818,
+          "mrr": 0.9111111111111112,
+          "n": 54
+        }
+      },
+      "by_type": {
+        "attribute": {
+          "ndcg": 0.9611896793284366,
+          "lo": 0.9205696913828237,
+          "hi": 0.9913994106649375,
+          "mrr": 1.0,
+          "n": 17
+        },
+        "code": {
+          "ndcg": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "mrr": 1.0,
+          "n": 2
+        },
+        "exact": {
+          "ndcg": 0.8947576386174253,
+          "lo": 0.8170499753462085,
+          "hi": 0.9602406285112809,
+          "mrr": 1.0,
+          "n": 24
+        },
+        "fullwidth": {
+          "ndcg": 0.9135407827977942,
+          "lo": 0.8615904797521213,
+          "hi": 0.97248852921274,
+          "mrr": 1.0,
+          "n": 4
+        },
+        "mixed": {
+          "ndcg": 0.8477979435881515,
+          "lo": 0.6514761261311961,
+          "hi": 0.9797082495192605,
+          "mrr": 0.9,
+          "n": 5
+        },
+        "simplified": {
+          "ndcg": 0.7144919203419502,
+          "lo": 0.5101844959722176,
+          "hi": 0.9187993447116828,
+          "mrr": 1.0,
+          "n": 5
+        },
+        "synonym": {
+          "ndcg": 0.6161702001487984,
+          "lo": 0.4639021625476972,
+          "hi": 0.7577764998042176,
+          "mrr": 0.7043478260869565,
+          "n": 23
+        },
+        "typo": {
+          "ndcg": 0.9744106904083697,
+          "lo": 0.9430695632070455,
+          "hi": 1.0,
+          "mrr": 1.0,
+          "n": 7
+        },
+        "variant": {
+          "ndcg": 0.6089377888839246,
+          "lo": 0.0,
+          "hi": 1.0,
+          "mrr": 0.6666666666666666,
+          "n": 3
+        }
+      },
+      "p50_ms": 27.653299999656156
+    }
+  },
+  "comparisons": {
+    "hybrid_vs_bm25": {
+      "diff": 0.08991643339669185,
+      "lo": 0.05207802111218395,
+      "hi": 0.13110495961189025,
+      "p": 0.001,
+      "n": 90,
+      "perm_p": 0.0001999600079984003
+    },
+    "hybrid_vs_dense": {
+      "diff": 0.07889259026967317,
+      "lo": 0.033690560830833556,
+      "hi": 0.12604221819108433,
+      "p": 0.001,
+      "n": 90,
+      "perm_p": 0.0009998000399920016
+    },
+    "dense_vs_bm25": {
+      "diff": 0.011023843127018675,
+      "lo": -0.04506260974745659,
+      "hi": 0.06622570172316518,
+      "p": 0.71,
+      "n": 90,
+      "perm_p": 0.7148570285942811
+    }
+  },
+  "hybrid_vs_bm25_by_lang": {
+    "zh": {
+      "diff": 0.0825512781300991,
+      "lo": 0.036014698445915226,
+      "hi": 0.13715234245753782,
+      "p": 0.001,
+      "n": 54
+    },
+    "en": {
+      "diff": 0.11544685193733431,
+      "lo": 0.05463058743210624,
+      "hi": 0.18996435317361132,
+      "p": 0.001,
+      "n": 29
+    },
+    "mixed": {
+      "diff": 0.04096446864203131,
+      "lo": 0.0013870812445140324,
+      "hi": 0.08930909412266422,
+      "p": 0.038,
+      "n": 7
+    }
+  },
+  "ablations": {
+    "no_normalisation (lower-case only)": {
+      "ndcg": 0.8059883196955298,
+      "delta": {
+        "diff": -0.01734082618420402,
+        "lo": -0.04483042819969861,
+        "hi": 0.003829473892986493,
+        "p": 0.13,
+        "n": 90
+      },
+      "zero_result_rate": 0.0,
+      "by_type_ndcg": {
+        "attribute": 0.9612,
+        "code": 1.0,
+        "exact": 0.8968,
+        "fullwidth": 0.6143,
+        "mixed": 0.8478,
+        "simplified": 0.6449,
+        "synonym": 0.6162,
+        "typo": 0.9744,
+        "variant": 0.5875
+      }
+    },
+    "zh_title_only (no English title in index)": {
+      "ndcg": 0.5974784067219727,
+      "delta": {
+        "diff": -0.22585073915776113,
+        "lo": -0.3029259247751076,
+        "hi": -0.15010330266937538,
+        "p": 0.001,
+        "n": 90
+      },
+      "zero_result_rate": 0.0,
+      "by_type_ndcg": {
+        "attribute": 0.6016,
+        "code": 1.0,
+        "exact": 0.6354,
+        "fullwidth": 0.7033,
+        "mixed": 0.78,
+        "simplified": 0.6105,
+        "synonym": 0.4694,
+        "typo": 0.5358,
+        "variant": 0.6612
+      }
+    },
+    "en_title_only (no zh-TW title in index)": {
+      "ndcg": 0.3884381920021696,
+      "delta": {
+        "diff": -0.4348909538775641,
+        "lo": -0.5271301820014803,
+        "hi": -0.34404198404307507,
+        "p": 0.001,
+        "n": 90
+      },
+      "zero_result_rate": 0.0,
+      "by_type_ndcg": {
+        "attribute": 0.4749,
+        "code": 1.0,
+        "exact": 0.4179,
+        "fullwidth": 0.7429,
+        "mixed": 0.4986,
+        "simplified": 0.1928,
+        "synonym": 0.1974,
+        "typo": 0.5551,
+        "variant": 0.0
+      }
+    },
+    "rrf_instead_of_convex": {
+      "ndcg": 0.8137509432302775,
+      "delta": {
+        "diff": -0.009578202649456233,
+        "lo": -0.025973745662913116,
+        "hi": 0.007217765083300618,
+        "p": 0.296,
+        "n": 90
+      },
+      "zero_result_rate": 0.0,
+      "by_type_ndcg": {
+        "attribute": 0.9096,
+        "code": 1.0,
+        "exact": 0.8897,
+        "fullwidth": 0.894,
+        "mixed": 0.8294,
+        "simplified": 0.7107,
+        "synonym": 0.6374,
+        "typo": 0.9376,
+        "variant": 0.6401
+      }
+    }
+  },
+  "per_query": [
+    {
+      "qid": "q001",
+      "q": "白色吊掛愛心燭台",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 1,
+      "n_grade1": 74,
+      "hybrid_ndcg": 0.8578,
+      "bm25_ndcg": 0.8096,
+      "hybrid_top3": [
+        {
+          "code": "85123A",
+          "title_en": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "title_zh": "白色吊掛愛心燭台",
+          "grade": 2
+        },
+        {
+          "code": "21733",
+          "title_en": "RED HANGING HEART T-LIGHT HOLDER",
+          "title_zh": "紅色吊掛愛心燭台",
+          "grade": 1
+        },
+        {
+          "code": "22804",
+          "title_en": "CANDLEHOLDER PINK HANGING HEART",
+          "title_zh": "燭臺粉紅色吊掛愛心",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "85123A",
+          "title_en": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "title_zh": "白色吊掛愛心燭台",
+          "grade": 2
+        },
+        {
+          "code": "21733",
+          "title_en": "RED HANGING HEART T-LIGHT HOLDER",
+          "title_zh": "紅色吊掛愛心燭台",
+          "grade": 1
+        },
+        {
+          "code": "22804",
+          "title_en": "CANDLEHOLDER PINK HANGING HEART",
+          "title_zh": "燭臺粉紅色吊掛愛心",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q002",
+      "q": "午餐袋 太空男孩",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 1,
+      "n_grade1": 13,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.1528,
+      "hybrid_top3": [
+        {
+          "code": "22382",
+          "title_en": "LUNCH BAG SPACEBOY DESIGN",
+          "title_zh": "午餐袋 SPACEBOY 設計",
+          "grade": 2
+        },
+        {
+          "code": "20726",
+          "title_en": "LUNCH BAG WOODLAND",
+          "title_zh": "午餐袋森林",
+          "grade": 1
+        },
+        {
+          "code": "20727",
+          "title_en": "LUNCH BAG  BLACK SKULL.",
+          "title_zh": "午餐袋黑色骷髏",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22662",
+          "title_en": "LUNCH BAG DOLLY GIRL DESIGN",
+          "title_zh": "午餐袋娃娃女孩設計",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q004",
+      "q": "暖水袋",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 32,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "23356",
+          "title_en": "LOVE HOT WATER BOTTLE",
+          "title_zh": "愛熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "84029C",
+          "title_en": "BROWN FURRY HOT WATER BOTTLE",
+          "title_zh": "棕色 FURRY 熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "21481",
+          "title_en": "FAWN BLUE HOT WATER BOTTLE",
+          "title_zh": "FAWN 藍色熱水袋",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23356",
+          "title_en": "LOVE HOT WATER BOTTLE",
+          "title_zh": "愛熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "23357",
+          "title_en": "HOT WATER BOTTLE SEX BOMB",
+          "title_zh": "熱水袋 SEX BOMB",
+          "grade": 2
+        },
+        {
+          "code": "23358",
+          "title_en": "HOT STUFF HOT WATER BOTTLE",
+          "title_zh": "熱 STUFF 熱水袋",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q005",
+      "q": "骷髏熱水袋",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 2,
+      "n_grade1": 30,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "21479",
+          "title_en": "WHITE SKULL HOT WATER BOTTLE",
+          "title_zh": "白色骷髏熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "21478",
+          "title_en": "SILVER SKULL HOT WATER BOTTLE",
+          "title_zh": "銀色骷髏熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "23356",
+          "title_en": "LOVE HOT WATER BOTTLE",
+          "title_zh": "愛熱水袋",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21478",
+          "title_en": "SILVER SKULL HOT WATER BOTTLE",
+          "title_zh": "銀色骷髏熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "21479",
+          "title_en": "WHITE SKULL HOT WATER BOTTLE",
+          "title_zh": "白色骷髏熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "23358",
+          "title_en": "HOT STUFF HOT WATER BOTTLE",
+          "title_zh": "熱 STUFF 熱水袋",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q007",
+      "q": "紅色鬧鐘",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 7,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.8312,
+      "hybrid_top3": [
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 2
+        },
+        {
+          "code": "22728",
+          "title_en": "ALARM CLOCK BAKELIKE PINK",
+          "title_zh": "鬧鐘 BAKELIKE 粉紅色",
+          "grade": 1
+        },
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 2
+        },
+        {
+          "code": "22728",
+          "title_en": "ALARM CLOCK BAKELIKE PINK",
+          "title_zh": "鬧鐘 BAKELIKE 粉紅色",
+          "grade": 1
+        },
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q008",
+      "q": "鬧鐘",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 8,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 2
+        },
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 2
+        },
+        {
+          "code": "22729",
+          "title_en": "ALARM CLOCK BAKELIKE ORANGE",
+          "title_zh": "鬧鐘 BAKELIKE 橘色",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 2
+        },
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 2
+        },
+        {
+          "code": "22729",
+          "title_en": "ALARM CLOCK BAKELIKE ORANGE",
+          "title_zh": "鬧鐘 BAKELIKE 橘色",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q010",
+      "q": "午餐盒",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 9,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.0,
+      "bm25_ndcg": 0.0,
+      "hybrid_top3": [
+        {
+          "code": "20726",
+          "title_en": "LUNCH BAG WOODLAND",
+          "title_zh": "午餐袋森林",
+          "grade": 0
+        },
+        {
+          "code": "22383",
+          "title_en": "LUNCH BAG SUKI  DESIGN",
+          "title_zh": "午餐袋 SUKI 設計",
+          "grade": 0
+        },
+        {
+          "code": "22382",
+          "title_en": "LUNCH BAG SPACEBOY DESIGN",
+          "title_zh": "午餐袋 SPACEBOY 設計",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "20726",
+          "title_en": "LUNCH BAG WOODLAND",
+          "title_zh": "午餐袋森林",
+          "grade": 0
+        },
+        {
+          "code": "22382",
+          "title_en": "LUNCH BAG SPACEBOY DESIGN",
+          "title_zh": "午餐袋 SPACEBOY 設計",
+          "grade": 0
+        },
+        {
+          "code": "22383",
+          "title_en": "LUNCH BAG SUKI  DESIGN",
+          "title_zh": "午餐袋 SUKI 設計",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q011",
+      "q": "恐龍便當盒",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 8,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "21561",
+          "title_en": "DINOSAUR LUNCH BOX WITH CUTLERY",
+          "title_zh": "恐龍便當盒餐具",
+          "grade": 2
+        },
+        {
+          "code": "22629",
+          "title_en": "SPACEBOY LUNCH BOX",
+          "title_zh": "SPACEBOY 便當盒",
+          "grade": 1
+        },
+        {
+          "code": "22659",
+          "title_en": "LUNCH BOX I LOVE LONDON",
+          "title_zh": "便當盒 I 愛倫敦",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21561",
+          "title_en": "DINOSAUR LUNCH BOX WITH CUTLERY",
+          "title_zh": "恐龍便當盒餐具",
+          "grade": 2
+        },
+        {
+          "code": "22629",
+          "title_en": "SPACEBOY LUNCH BOX",
+          "title_zh": "SPACEBOY 便當盒",
+          "grade": 1
+        },
+        {
+          "code": "22659",
+          "title_en": "LUNCH BOX I LOVE LONDON",
+          "title_zh": "便當盒 I 愛倫敦",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q013",
+      "q": "腳踏墊",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 34,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.3032,
+      "bm25_ndcg": 0.0,
+      "hybrid_top3": [
+        {
+          "code": "23552",
+          "title_en": "BICYCLE PUNCTURE REPAIR KIT",
+          "title_zh": "腳踏車 PUNCTURE REPAIR 組",
+          "grade": 0
+        },
+        {
+          "code": "23535",
+          "title_en": "WALL ART BICYCLE SAFETY",
+          "title_zh": "壁飾腳踏車 SAFETY",
+          "grade": 0
+        },
+        {
+          "code": "23497",
+          "title_en": "CLASSIC CHROME BICYCLE BELL",
+          "title_zh": "經典 CHROME 腳踏車鈴鐺",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23552",
+          "title_en": "BICYCLE PUNCTURE REPAIR KIT",
+          "title_zh": "腳踏車 PUNCTURE REPAIR 組",
+          "grade": 0
+        },
+        {
+          "code": "23535",
+          "title_en": "WALL ART BICYCLE SAFETY",
+          "title_zh": "壁飾腳踏車 SAFETY",
+          "grade": 0
+        },
+        {
+          "code": "23498",
+          "title_en": "CLASSIC BICYCLE CLIPS",
+          "title_zh": "經典腳踏車夾子",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q014",
+      "q": "英國國旗地墊",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 2,
+      "n_grade1": 32,
+      "hybrid_ndcg": 0.5765,
+      "bm25_ndcg": 0.5499,
+      "hybrid_top3": [
+        {
+          "code": "48138",
+          "title_en": "DOORMAT UNION FLAG",
+          "title_zh": "門墊英國國旗",
+          "grade": 2
+        },
+        {
+          "code": "77101A",
+          "title_en": "UNION FLAG WINDSOCK",
+          "title_zh": "英國國旗 WINDSOCK",
+          "grade": 0
+        },
+        {
+          "code": "21955",
+          "title_en": "DOORMAT UNION JACK GUNS AND ROSES",
+          "title_zh": "門墊英國國旗 GUNS 玫瑰",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "48138",
+          "title_en": "DOORMAT UNION FLAG",
+          "title_zh": "門墊英國國旗",
+          "grade": 2
+        },
+        {
+          "code": "77101A",
+          "title_en": "UNION FLAG WINDSOCK",
+          "title_zh": "英國國旗 WINDSOCK",
+          "grade": 0
+        },
+        {
+          "code": "22207",
+          "title_en": "FRYING PAN UNION FLAG",
+          "title_zh": "FRYING PAN 英國國旗",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q016",
+      "q": "三層蛋糕架",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 4,
+      "n_grade1": 23,
+      "hybrid_ndcg": 0.9362,
+      "bm25_ndcg": 0.9655,
+      "hybrid_top3": [
+        {
+          "code": "22423",
+          "title_en": "REGENCY CAKESTAND 3 TIER",
+          "title_zh": "REGENCY 蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22776",
+          "title_en": "SWEETHEART CAKESTAND 3 TIER",
+          "title_zh": "甜心蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22890",
+          "title_en": "NOVELTY BISCUITS CAKE STAND 3 TIER",
+          "title_zh": "NOVELTY 餅乾蛋糕架 3 層",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22423",
+          "title_en": "REGENCY CAKESTAND 3 TIER",
+          "title_zh": "REGENCY 蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22776",
+          "title_en": "SWEETHEART CAKESTAND 3 TIER",
+          "title_zh": "甜心蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22220",
+          "title_en": "CAKE STAND LOVEBIRD 2 TIER WHITE",
+          "title_zh": "蛋糕架 LOVEBIRD 2 層白色",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q017",
+      "q": "下午茶點心架",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 27,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.0,
+      "bm25_ndcg": 0.0,
+      "hybrid_top3": [
+        {
+          "code": "16050",
+          "title_en": "TEATIME PENCIL WITH RUBBER",
+          "title_zh": "下午茶鉛筆 RUBBER",
+          "grade": 0
+        },
+        {
+          "code": "16052",
+          "title_en": "TEATIME PUSH DOWN RUBBER",
+          "title_zh": "下午茶 PUSH DOWN RUBBER",
+          "grade": 0
+        },
+        {
+          "code": "79072",
+          "title_en": "TEATIME CAKE TIN WITH HANDLE",
+          "title_zh": "下午茶蛋糕模 HANDLE",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q019",
+      "q": "燭臺",
+      "lang": "zh",
+      "type": "variant",
+      "n_grade2": 118,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.8268,
+      "bm25_ndcg": 0.8415,
+      "hybrid_top3": [
+        {
+          "code": "84609",
+          "title_en": "TALL ROCOCO CANDLE HOLDER",
+          "title_zh": "高款 ROCOCO 燭臺",
+          "grade": 2
+        },
+        {
+          "code": "84625D",
+          "title_en": "WHITE NEWBAROQUE CANDLESTICK CANDLE",
+          "title_zh": "白色 NEWBAROQUE 燭臺蠟燭",
+          "grade": 2
+        },
+        {
+          "code": "72811",
+          "title_en": "SMALL ZINC/GLASS CANDLEHOLDER",
+          "title_zh": "小號 ZINC/GLASS 燭臺",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21413",
+          "title_en": "PERIWINKLE T-LIGHT HOLDER",
+          "title_zh": "PERIWINKLE 燭台",
+          "grade": 2
+        },
+        {
+          "code": "17178",
+          "title_en": "FLAT PALM T-LIGHT HOLDER",
+          "title_zh": "FLAT PALM 燭台",
+          "grade": 2
+        },
+        {
+          "code": "23056",
+          "title_en": "FLOWERS CHANDELIER T-LIGHT HOLDER",
+          "title_zh": "花 CHANDELIER 燭台",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q020",
+      "q": "愛心燭臺",
+      "lang": "zh",
+      "type": "variant",
+      "n_grade2": 17,
+      "n_grade1": 99,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "85118",
+          "title_en": "HEART T-LIGHT HOLDER",
+          "title_zh": "愛心燭台",
+          "grade": 2
+        },
+        {
+          "code": "21814",
+          "title_en": "HEART T-LIGHT HOLDER",
+          "title_zh": "愛心燭台",
+          "grade": 2
+        },
+        {
+          "code": "23087",
+          "title_en": "ZINC  HEART T-LIGHT HOLDER",
+          "title_zh": "鋅製愛心燭台",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21814",
+          "title_en": "HEART T-LIGHT HOLDER",
+          "title_zh": "愛心燭台",
+          "grade": 2
+        },
+        {
+          "code": "85118",
+          "title_en": "HEART T-LIGHT HOLDER",
+          "title_zh": "愛心燭台",
+          "grade": 2
+        },
+        {
+          "code": "23273",
+          "title_en": "HEART T-LIGHT HOLDER WILLIE WINKIE",
+          "title_zh": "愛心燭台 WILLIE WINKIE",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q022",
+      "q": "鋅製燭台",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 8,
+      "n_grade1": 67,
+      "hybrid_ndcg": 0.9256,
+      "bm25_ndcg": 0.929,
+      "hybrid_top3": [
+        {
+          "code": "84970S",
+          "title_en": "HANGING HEART ZINC T-LIGHT HOLDER",
+          "title_zh": "吊掛愛心鋅製燭台",
+          "grade": 2
+        },
+        {
+          "code": "84970L",
+          "title_en": "SINGLE HEART ZINC T-LIGHT HOLDER",
+          "title_zh": "單入愛心鋅製燭台",
+          "grade": 2
+        },
+        {
+          "code": "23145",
+          "title_en": "ZINC T-LIGHT HOLDER STAR LARGE",
+          "title_zh": "鋅製燭台星星大號",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23144",
+          "title_en": "ZINC T-LIGHT HOLDER STARS SMALL",
+          "title_zh": "鋅製燭台星星小號",
+          "grade": 2
+        },
+        {
+          "code": "23145",
+          "title_en": "ZINC T-LIGHT HOLDER STAR LARGE",
+          "title_zh": "鋅製燭台星星大號",
+          "grade": 2
+        },
+        {
+          "code": "84970L",
+          "title_en": "SINGLE HEART ZINC T-LIGHT HOLDER",
+          "title_zh": "單入愛心鋅製燭台",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q023",
+      "q": "復古圓點檯燈",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 1,
+      "n_grade1": 34,
+      "hybrid_ndcg": 0.4585,
+      "bm25_ndcg": 0.4585,
+      "hybrid_top3": [
+        {
+          "code": "22180",
+          "title_en": "RETROSPOT LAMP",
+          "title_zh": "復古圓點檯燈",
+          "grade": 2
+        },
+        {
+          "code": "22618",
+          "title_en": "COOKING SET RETROSPOT",
+          "title_zh": "COOKING 組復古圓點",
+          "grade": 0
+        },
+        {
+          "code": "20676",
+          "title_en": "RED RETROSPOT BOWL",
+          "title_zh": "紅色復古圓點碗",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22180",
+          "title_en": "RETROSPOT LAMP",
+          "title_zh": "復古圓點檯燈",
+          "grade": 2
+        },
+        {
+          "code": "22504",
+          "title_en": "CABIN BAG VINTAGE RETROSPOT",
+          "title_zh": "CABIN 袋復古復古圓點",
+          "grade": 0
+        },
+        {
+          "code": "22379",
+          "title_en": "RECYCLING BAG RETROSPOT",
+          "title_zh": "RECYCLING 袋復古圓點",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q025",
+      "q": "兔子小夜燈",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 1,
+      "n_grade1": 1,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "23084",
+          "title_en": "RABBIT NIGHT LIGHT",
+          "title_zh": "兔子小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "21731",
+          "title_en": "RED TOADSTOOL LED NIGHT LIGHT",
+          "title_zh": "紅色毒菇 LED 小夜燈",
+          "grade": 1
+        },
+        {
+          "code": "22228",
+          "title_en": "BUNNY WOODEN PAINTED WITH BIRD",
+          "title_zh": "兔子木製彩繪小鳥",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23084",
+          "title_en": "RABBIT NIGHT LIGHT",
+          "title_zh": "兔子小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "21731",
+          "title_en": "RED TOADSTOOL LED NIGHT LIGHT",
+          "title_zh": "紅色毒菇 LED 小夜燈",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q026",
+      "q": "夜燈",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 2,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "23084",
+          "title_en": "RABBIT NIGHT LIGHT",
+          "title_zh": "兔子小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "21731",
+          "title_en": "RED TOADSTOOL LED NIGHT LIGHT",
+          "title_zh": "紅色毒菇 LED 小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "22179",
+          "title_en": "SET 10 LIGHTS NIGHT OWL",
+          "title_zh": "燈夜晚貓頭鷹 10入組",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23084",
+          "title_en": "RABBIT NIGHT LIGHT",
+          "title_zh": "兔子小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "21731",
+          "title_en": "RED TOADSTOOL LED NIGHT LIGHT",
+          "title_zh": "紅色毒菇 LED 小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "22179",
+          "title_en": "SET 10 LIGHTS NIGHT OWL",
+          "title_zh": "燈夜晚貓頭鷹 10入組",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q028",
+      "q": "靠枕套 英國國旗",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 3,
+      "n_grade1": 50,
+      "hybrid_ndcg": 0.5557,
+      "bm25_ndcg": 0.5557,
+      "hybrid_top3": [
+        {
+          "code": "22786",
+          "title_en": "CUSHION COVER PINK UNION JACK",
+          "title_zh": "抱枕套粉紅色英國國旗",
+          "grade": 2
+        },
+        {
+          "code": "21622",
+          "title_en": "VINTAGE UNION JACK CUSHION COVER",
+          "title_zh": "復古英國國旗抱枕套",
+          "grade": 2
+        },
+        {
+          "code": "77101A",
+          "title_en": "UNION FLAG WINDSOCK",
+          "title_zh": "英國國旗 WINDSOCK",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21622",
+          "title_en": "VINTAGE UNION JACK CUSHION COVER",
+          "title_zh": "復古英國國旗抱枕套",
+          "grade": 2
+        },
+        {
+          "code": "22786",
+          "title_en": "CUSHION COVER PINK UNION JACK",
+          "title_zh": "抱枕套粉紅色英國國旗",
+          "grade": 2
+        },
+        {
+          "code": "77101A",
+          "title_en": "UNION FLAG WINDSOCK",
+          "title_zh": "英國國旗 WINDSOCK",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q029",
+      "q": "雨傘",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 18,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "85014C",
+          "title_en": "BLUE/BROWN DOTS RUFFLED UMBRELLA",
+          "title_zh": "BLUE/BROWN 圓點 RUFFLED 雨傘",
+          "grade": 2
+        },
+        {
+          "code": "85014D",
+          "title_en": "PINK/BROWN DOTS RUFFLED UMBRELLA",
+          "title_zh": "PINK/BROWN 圓點 RUFFLED 雨傘",
+          "grade": 2
+        },
+        {
+          "code": "20684",
+          "title_en": "STRAWBERRY DREAM CHILDS UMBRELLA",
+          "title_zh": "草莓 DREAM 兒童雨傘",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "85014C",
+          "title_en": "BLUE/BROWN DOTS RUFFLED UMBRELLA",
+          "title_zh": "BLUE/BROWN 圓點 RUFFLED 雨傘",
+          "grade": 2
+        },
+        {
+          "code": "85014D",
+          "title_en": "PINK/BROWN DOTS RUFFLED UMBRELLA",
+          "title_zh": "PINK/BROWN 圓點 RUFFLED 雨傘",
+          "grade": 2
+        },
+        {
+          "code": "20684",
+          "title_en": "STRAWBERRY DREAM CHILDS UMBRELLA",
+          "title_zh": "草莓 DREAM 兒童雨傘",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q031",
+      "q": "摺疊傘",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 6,
+      "n_grade1": 12,
+      "hybrid_ndcg": 0.8828,
+      "bm25_ndcg": 0.6247,
+      "hybrid_top3": [
+        {
+          "code": "21710",
+          "title_en": "FOLDING UMBRELLA PINKWHITE POLKADOT",
+          "title_zh": "摺疊雨傘 PINKWHITE 波卡圓點",
+          "grade": 2
+        },
+        {
+          "code": "21707",
+          "title_en": "FOLDING UMBRELLA BLACKBLUE POLKADOT",
+          "title_zh": "摺疊雨傘 BLACKBLUE 波卡圓點",
+          "grade": 2
+        },
+        {
+          "code": "21706",
+          "title_en": "FOLDING UMBRELLA RED/WHITE POLKADOT",
+          "title_zh": "摺疊雨傘 RED/WHITE 波卡圓點",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "45013",
+          "title_en": "FOLDING SHOE TIDY",
+          "title_zh": "摺疊 SHOE TIDY",
+          "grade": 0
+        },
+        {
+          "code": "45014",
+          "title_en": "FOLDING SHIRT TIDY",
+          "title_zh": "摺疊 SHIRT TIDY",
+          "grade": 0
+        },
+        {
+          "code": "21707",
+          "title_en": "FOLDING UMBRELLA BLACKBLUE POLKADOT",
+          "title_zh": "摺疊雨傘 BLACKBLUE 波卡圓點",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q032",
+      "q": "陽傘",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 17,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.7273,
+      "bm25_ndcg": 0.0,
+      "hybrid_top3": [
+        {
+          "code": "21633",
+          "title_en": "SUNFLOWER DECORATIVE PARASOL",
+          "title_zh": "SUNFLOWER 裝飾洋傘",
+          "grade": 2
+        },
+        {
+          "code": "15044D",
+          "title_en": "RED PAPER PARASOL",
+          "title_zh": "紅色紙洋傘",
+          "grade": 2
+        },
+        {
+          "code": "15044B",
+          "title_en": "BLUE PAPER PARASOL",
+          "title_zh": "藍色紙洋傘",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q034",
+      "q": "馬克杯",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 91,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "21872",
+          "title_en": "GLAMOROUS  MUG",
+          "title_zh": "GLAMOROUS 馬克杯",
+          "grade": 2
+        },
+        {
+          "code": "37413",
+          "title_en": "ICON MUG REVOLUTIONARY",
+          "title_zh": "ICON 馬克杯 REVOLUTIONARY",
+          "grade": 2
+        },
+        {
+          "code": "21875",
+          "title_en": "KINGS CHOICE MUG",
+          "title_zh": "KINGS CHOICE 馬克杯",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21872",
+          "title_en": "GLAMOROUS  MUG",
+          "title_zh": "GLAMOROUS 馬克杯",
+          "grade": 2
+        },
+        {
+          "code": "21876",
+          "title_en": "POTTERING MUG",
+          "title_zh": "POTTERING 馬克杯",
+          "grade": 2
+        },
+        {
+          "code": "21875",
+          "title_en": "KINGS CHOICE MUG",
+          "title_zh": "KINGS CHOICE 馬克杯",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q035",
+      "q": "紅色復古圓點馬克杯",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 2,
+      "n_grade1": 89,
+      "hybrid_ndcg": 0.7888,
+      "bm25_ndcg": 0.7917,
+      "hybrid_top3": [
+        {
+          "code": "21844",
+          "title_en": "RED RETROSPOT MUG",
+          "title_zh": "紅色復古圓點馬克杯",
+          "grade": 2
+        },
+        {
+          "code": "22070",
+          "title_en": "SMALL RED RETROSPOT MUG IN BOX",
+          "title_zh": "小號紅色復古圓點馬克杯盒",
+          "grade": 2
+        },
+        {
+          "code": "22071",
+          "title_en": "SMALL WHITE RETROSPOT MUG IN BOX",
+          "title_zh": "小號白色復古圓點馬克杯盒",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21844",
+          "title_en": "RED RETROSPOT MUG",
+          "title_zh": "紅色復古圓點馬克杯",
+          "grade": 2
+        },
+        {
+          "code": "22070",
+          "title_en": "SMALL RED RETROSPOT MUG IN BOX",
+          "title_zh": "小號紅色復古圓點馬克杯盒",
+          "grade": 2
+        },
+        {
+          "code": "22071",
+          "title_en": "SMALL WHITE RETROSPOT MUG IN BOX",
+          "title_zh": "小號白色復古圓點馬克杯盒",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q037",
+      "q": "綠色茶杯",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 4,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.9218,
+      "hybrid_top3": [
+        {
+          "code": "22697",
+          "title_en": "GREEN REGENCY TEACUP AND SAUCER",
+          "title_zh": "綠色 REGENCY 茶杯茶碟",
+          "grade": 2
+        },
+        {
+          "code": "72045D",
+          "title_en": "ROSES ON BLUE TEACUP CANDLE",
+          "title_zh": "玫瑰藍色茶杯蠟燭",
+          "grade": 1
+        },
+        {
+          "code": "22698",
+          "title_en": "PINK REGENCY TEACUP AND SAUCER",
+          "title_zh": "粉紅色 REGENCY 茶杯茶碟",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22697",
+          "title_en": "GREEN REGENCY TEACUP AND SAUCER",
+          "title_zh": "綠色 REGENCY 茶杯茶碟",
+          "grade": 2
+        },
+        {
+          "code": "72045D",
+          "title_en": "ROSES ON BLUE TEACUP CANDLE",
+          "title_zh": "玫瑰藍色茶杯蠟燭",
+          "grade": 1
+        },
+        {
+          "code": "22698",
+          "title_en": "PINK REGENCY TEACUP AND SAUCER",
+          "title_zh": "粉紅色 REGENCY 茶杯茶碟",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q038",
+      "q": "陶瓷茶具組",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 4,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.9829,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22139",
+          "title_en": "RETROSPOT TEA SET CERAMIC 11 PC",
+          "title_zh": "復古圓點茶具組陶瓷 11 件",
+          "grade": 2
+        },
+        {
+          "code": "20747",
+          "title_en": "PICCADILLY TEA SET",
+          "title_zh": "PICCADILLY 茶具組",
+          "grade": 2
+        },
+        {
+          "code": "37501",
+          "title_en": "TEA TIME TEA SET IN GIFT BOX",
+          "title_zh": "茶時光茶具組禮物盒",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22139",
+          "title_en": "RETROSPOT TEA SET CERAMIC 11 PC",
+          "title_zh": "復古圓點茶具組陶瓷 11 件",
+          "grade": 2
+        },
+        {
+          "code": "20747",
+          "title_en": "PICCADILLY TEA SET",
+          "title_zh": "PICCADILLY 茶具組",
+          "grade": 2
+        },
+        {
+          "code": "37501",
+          "title_en": "TEA TIME TEA SET IN GIFT BOX",
+          "title_zh": "茶時光茶具組禮物盒",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q040",
+      "q": "相片框 白色",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 11,
+      "n_grade1": 61,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.9576,
+      "hybrid_top3": [
+        {
+          "code": "21333",
+          "title_en": "CLASSIC WHITE FRAME",
+          "title_zh": "經典白色相框",
+          "grade": 2
+        },
+        {
+          "code": "22169",
+          "title_en": "FAMILY ALBUM WHITE PICTURE FRAME",
+          "title_zh": "家庭相簿白色相框",
+          "grade": 2
+        },
+        {
+          "code": "82482",
+          "title_en": "WOODEN PICTURE FRAME WHITE FINISH",
+          "title_zh": "木製相框白色 FINISH",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21333",
+          "title_en": "CLASSIC WHITE FRAME",
+          "title_zh": "經典白色相框",
+          "grade": 2
+        },
+        {
+          "code": "22169",
+          "title_en": "FAMILY ALBUM WHITE PICTURE FRAME",
+          "title_zh": "家庭相簿白色相框",
+          "grade": 2
+        },
+        {
+          "code": "82482",
+          "title_en": "WOODEN PICTURE FRAME WHITE FINISH",
+          "title_zh": "木製相框白色 FINISH",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q041",
+      "q": "愛心黑板",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 5,
+      "hybrid_ndcg": 0.9923,
+      "bm25_ndcg": 0.5655,
+      "hybrid_top3": [
+        {
+          "code": "22457",
+          "title_en": "NATURAL SLATE HEART CHALKBOARD",
+          "title_zh": "原色石板愛心黑板",
+          "grade": 2
+        },
+        {
+          "code": "21309",
+          "title_en": "LOUVRE CHALKBOARD",
+          "title_zh": "LOUVRE 黑板",
+          "grade": 1
+        },
+        {
+          "code": "22456",
+          "title_en": "NATURAL SLATE CHALKBOARD LARGE",
+          "title_zh": "原色石板黑板大號",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22457",
+          "title_en": "NATURAL SLATE HEART CHALKBOARD",
+          "title_zh": "原色石板愛心黑板",
+          "grade": 2
+        },
+        {
+          "code": "22188",
+          "title_en": "BLACK HEART CARD HOLDER",
+          "title_zh": "黑色愛心卡片架",
+          "grade": 0
+        },
+        {
+          "code": "84206A",
+          "title_en": "3 BLACK CATS W HEARTS BLANK CARD",
+          "title_zh": "3 黑色貓咪愛心 BLANK 卡片",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q043",
+      "q": "鑰匙圈",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 13,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "21902",
+          "title_en": "KEY FOB , FRONT  DOOR",
+          "title_zh": "鑰匙圈 FRONT 門",
+          "grade": 2
+        },
+        {
+          "code": "21901",
+          "title_en": "KEY FOB , BACK DOOR",
+          "title_zh": "鑰匙圈 BACK 門",
+          "grade": 2
+        },
+        {
+          "code": "21900",
+          "title_en": "KEY FOB , SHED",
+          "title_zh": "鑰匙圈小屋",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21901",
+          "title_en": "KEY FOB , BACK DOOR",
+          "title_zh": "鑰匙圈 BACK 門",
+          "grade": 2
+        },
+        {
+          "code": "21902",
+          "title_en": "KEY FOB , FRONT  DOOR",
+          "title_zh": "鑰匙圈 FRONT 門",
+          "grade": 2
+        },
+        {
+          "code": "21900",
+          "title_en": "KEY FOB , SHED",
+          "title_zh": "鑰匙圈小屋",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q044",
+      "q": "暖手寶",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 8,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "70007",
+          "title_en": "HI TEC ALPINE HAND WARMER",
+          "title_zh": "HI TEC ALPINE 暖手寶",
+          "grade": 2
+        },
+        {
+          "code": "22633",
+          "title_en": "HAND WARMER UNION JACK",
+          "title_zh": "暖手寶英國國旗",
+          "grade": 2
+        },
+        {
+          "code": "23439",
+          "title_en": "HAND WARMER RED LOVE HEART",
+          "title_zh": "暖手寶紅色愛心",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "70007",
+          "title_en": "HI TEC ALPINE HAND WARMER",
+          "title_zh": "HI TEC ALPINE 暖手寶",
+          "grade": 2
+        },
+        {
+          "code": "22633",
+          "title_en": "HAND WARMER UNION JACK",
+          "title_zh": "暖手寶英國國旗",
+          "grade": 2
+        },
+        {
+          "code": "22867",
+          "title_en": "HAND WARMER BIRD DESIGN",
+          "title_zh": "暖手寶小鳥設計",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q046",
+      "q": "存錢筒",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 19,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22410",
+          "title_en": "MONEY BOX HOUSEKEEPING DESIGN",
+          "title_zh": "存錢筒 HOUSEKEEPING 設計",
+          "grade": 2
+        },
+        {
+          "code": "21452",
+          "title_en": "TOADSTOOL MONEY BOX",
+          "title_zh": "毒菇存錢筒",
+          "grade": 2
+        },
+        {
+          "code": "22408",
+          "title_en": "MONEY BOX CONFECTIONERY DESIGN",
+          "title_zh": "存錢筒 CONFECTIONERY 設計",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21452",
+          "title_en": "TOADSTOOL MONEY BOX",
+          "title_zh": "毒菇存錢筒",
+          "grade": 2
+        },
+        {
+          "code": "22408",
+          "title_en": "MONEY BOX CONFECTIONERY DESIGN",
+          "title_zh": "存錢筒 CONFECTIONERY 設計",
+          "grade": 2
+        },
+        {
+          "code": "22410",
+          "title_en": "MONEY BOX HOUSEKEEPING DESIGN",
+          "title_zh": "存錢筒 HOUSEKEEPING 設計",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q047",
+      "q": "撲滿",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 19,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.0,
+      "bm25_ndcg": 0.0,
+      "hybrid_top3": [
+        {
+          "code": "23503",
+          "title_en": "PLAYING CARDS KEEP CALM & CARRY ON",
+          "title_zh": "撲克牌保持冷靜 CARRY",
+          "grade": 0
+        },
+        {
+          "code": "23510",
+          "title_en": "MINI PLAYING CARDS GYMKHANA",
+          "title_zh": "迷你撲克牌 GYMKHANA",
+          "grade": 0
+        },
+        {
+          "code": "23505",
+          "title_en": "PLAYING CARDS I LOVE LONDON",
+          "title_zh": "撲克牌 I 愛倫敦",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q049",
+      "q": "杯子蛋糕紙模 恐龍",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 1,
+      "n_grade1": 18,
+      "hybrid_ndcg": 0.711,
+      "bm25_ndcg": 0.614,
+      "hybrid_top3": [
+        {
+          "code": "21975",
+          "title_en": "PACK OF 60 DINOSAUR CAKE CASES",
+          "title_zh": "恐龍蛋糕紙杯 60入",
+          "grade": 2
+        },
+        {
+          "code": "21215",
+          "title_en": "IVORY PAPER CUP CAKE CASES",
+          "title_zh": "象牙白紙杯子蛋糕紙杯",
+          "grade": 1
+        },
+        {
+          "code": "22938",
+          "title_en": "CUPCAKE LACE PAPER SET 6",
+          "title_zh": "杯子蛋糕蕾絲紙 6入組",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21975",
+          "title_en": "PACK OF 60 DINOSAUR CAKE CASES",
+          "title_zh": "恐龍蛋糕紙杯 60入",
+          "grade": 2
+        },
+        {
+          "code": "21215",
+          "title_en": "IVORY PAPER CUP CAKE CASES",
+          "title_zh": "象牙白紙杯子蛋糕紙杯",
+          "grade": 1
+        },
+        {
+          "code": "22937",
+          "title_en": "BAKING MOULD CHOCOLATE CUPCAKES",
+          "title_zh": "烘焙模具巧克力杯子蛋糕",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q050",
+      "q": "聖誕紙巾",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 1,
+      "n_grade1": 13,
+      "hybrid_ndcg": 0.4585,
+      "bm25_ndcg": 0.4585,
+      "hybrid_top3": [
+        {
+          "code": "22909",
+          "title_en": "SET OF 20 VINTAGE CHRISTMAS NAPKINS",
+          "title_zh": "復古聖誕紙巾 20入組",
+          "grade": 2
+        },
+        {
+          "code": "23373",
+          "title_en": "VINTAGE CHRISTMAS PAPER GIFT BAG",
+          "title_zh": "復古聖誕紙禮物袋",
+          "grade": 0
+        },
+        {
+          "code": "23375",
+          "title_en": "50'S CHRISTMAS PAPER GIFT BAG",
+          "title_zh": "50'S 聖誕紙禮物袋",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22909",
+          "title_en": "SET OF 20 VINTAGE CHRISTMAS NAPKINS",
+          "title_zh": "復古聖誕紙巾 20入組",
+          "grade": 2
+        },
+        {
+          "code": "23373",
+          "title_en": "VINTAGE CHRISTMAS PAPER GIFT BAG",
+          "title_zh": "復古聖誕紙禮物袋",
+          "grade": 0
+        },
+        {
+          "code": "23375",
+          "title_en": "50'S CHRISTMAS PAPER GIFT BAG",
+          "title_zh": "50'S 聖誕紙禮物袋",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q052",
+      "q": "生日彩旗",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 2,
+      "n_grade1": 16,
+      "hybrid_ndcg": 0.779,
+      "bm25_ndcg": 0.6268,
+      "hybrid_top3": [
+        {
+          "code": "47590A",
+          "title_en": "BLUE HAPPY BIRTHDAY BUNTING",
+          "title_zh": "藍色快樂生日三角彩旗",
+          "grade": 2
+        },
+        {
+          "code": "47590B",
+          "title_en": "PINK HAPPY BIRTHDAY BUNTING",
+          "title_zh": "粉紅色快樂生日三角彩旗",
+          "grade": 2
+        },
+        {
+          "code": "47589",
+          "title_en": "CONGRATULATIONS BUNTING",
+          "title_zh": "CONGRATULATIONS 三角彩旗",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "47590A",
+          "title_en": "BLUE HAPPY BIRTHDAY BUNTING",
+          "title_zh": "藍色快樂生日三角彩旗",
+          "grade": 2
+        },
+        {
+          "code": "47590B",
+          "title_en": "PINK HAPPY BIRTHDAY BUNTING",
+          "title_zh": "粉紅色快樂生日三角彩旗",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q053",
+      "q": "掛鉤",
+      "lang": "zh",
+      "type": "variant",
+      "n_grade2": 52,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.0,
+      "bm25_ndcg": 0.0,
+      "hybrid_top3": [
+        {
+          "code": "22253",
+          "title_en": "6 CROCHET STRAWBERRIES",
+          "title_zh": "6 鉤織 STRAWBERRIES",
+          "grade": 0
+        },
+        {
+          "code": "84593",
+          "title_en": "CROCHET ROSE DES CLOTHES HANGER",
+          "title_zh": "鉤織玫瑰 DES CLOTHES 衣架",
+          "grade": 0
+        },
+        {
+          "code": "84546",
+          "title_en": "CROCHET POODLE KEYRING",
+          "title_zh": "鉤織 POODLE 鑰匙圈",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q055",
+      "q": "紅色餐館掛鐘",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 16,
+      "hybrid_ndcg": 0.954,
+      "bm25_ndcg": 0.9058,
+      "hybrid_top3": [
+        {
+          "code": "22193",
+          "title_en": "RED DINER WALL CLOCK",
+          "title_zh": "紅色餐館掛鐘",
+          "grade": 2
+        },
+        {
+          "code": "23341",
+          "title_en": "PINK DINER WALL CLOCK",
+          "title_zh": "粉紅色餐館掛鐘",
+          "grade": 1
+        },
+        {
+          "code": "22192",
+          "title_en": "BLUE DINER WALL CLOCK",
+          "title_zh": "藍色餐館掛鐘",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22193",
+          "title_en": "RED DINER WALL CLOCK",
+          "title_zh": "紅色餐館掛鐘",
+          "grade": 2
+        },
+        {
+          "code": "23341",
+          "title_en": "PINK DINER WALL CLOCK",
+          "title_zh": "粉紅色餐館掛鐘",
+          "grade": 1
+        },
+        {
+          "code": "22192",
+          "title_en": "BLUE DINER WALL CLOCK",
+          "title_zh": "藍色餐館掛鐘",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q056",
+      "q": "擦碗布",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 14,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22351",
+          "title_en": "DOTCOMGIFTSHOP TEA TOWEL",
+          "title_zh": "DOTCOMGIFTSHOP 擦碗布",
+          "grade": 2
+        },
+        {
+          "code": "22124",
+          "title_en": "SET OF 2 TEA TOWELS PING MICROWAVE",
+          "title_zh": "擦碗布 PING MICROWAVE 2入組",
+          "grade": 2
+        },
+        {
+          "code": "47556B",
+          "title_en": "TEA TIME TEA TOWELS",
+          "title_zh": "茶時光擦碗布",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22351",
+          "title_en": "DOTCOMGIFTSHOP TEA TOWEL",
+          "title_zh": "DOTCOMGIFTSHOP 擦碗布",
+          "grade": 2
+        },
+        {
+          "code": "47556B",
+          "title_en": "TEA TIME TEA TOWELS",
+          "title_zh": "茶時光擦碗布",
+          "grade": 2
+        },
+        {
+          "code": "22122",
+          "title_en": "SET OF 2 FANCY FONT TEA TOWELS",
+          "title_zh": "FANCY FONT 擦碗布 2入組",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q058",
+      "q": "愛心餅乾模",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 4,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.985,
+      "hybrid_top3": [
+        {
+          "code": "84378",
+          "title_en": "SET OF 3 HEART COOKIE CUTTERS",
+          "title_zh": "愛心餅乾模 3入組",
+          "grade": 2
+        },
+        {
+          "code": "22966",
+          "title_en": "GINGERBREAD MAN COOKIE CUTTER",
+          "title_zh": "薑餅 MAN 餅乾模",
+          "grade": 1
+        },
+        {
+          "code": "84380",
+          "title_en": "SET OF 3 BUTTERFLY COOKIE CUTTERS",
+          "title_zh": "蝴蝶餅乾模 3入組",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "84378",
+          "title_en": "SET OF 3 HEART COOKIE CUTTERS",
+          "title_zh": "愛心餅乾模 3入組",
+          "grade": 2
+        },
+        {
+          "code": "22966",
+          "title_en": "GINGERBREAD MAN COOKIE CUTTER",
+          "title_zh": "薑餅 MAN 餅乾模",
+          "grade": 1
+        },
+        {
+          "code": "22964",
+          "title_en": "3 PIECE SPACEBOY COOKIE CUTTER SET",
+          "title_zh": "SPACEBOY 餅乾模組 3件組",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q059",
+      "q": "藤編愛心 大號",
+      "lang": "zh",
+      "type": "attribute",
+      "n_grade2": 4,
+      "n_grade1": 7,
+      "hybrid_ndcg": 0.9909,
+      "bm25_ndcg": 0.9799,
+      "hybrid_top3": [
+        {
+          "code": "23329",
+          "title_en": "DECORATIVE WICKER HEART LARGE",
+          "title_zh": "裝飾藤編愛心大號",
+          "grade": 2
+        },
+        {
+          "code": "22470",
+          "title_en": "HEART OF WICKER LARGE",
+          "title_zh": "愛心藤編大號",
+          "grade": 2
+        },
+        {
+          "code": "23332",
+          "title_en": "IVORY WICKER HEART LARGE",
+          "title_zh": "象牙白藤編愛心大號",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23329",
+          "title_en": "DECORATIVE WICKER HEART LARGE",
+          "title_zh": "裝飾藤編愛心大號",
+          "grade": 2
+        },
+        {
+          "code": "23332",
+          "title_en": "IVORY WICKER HEART LARGE",
+          "title_zh": "象牙白藤編愛心大號",
+          "grade": 2
+        },
+        {
+          "code": "22470",
+          "title_en": "HEART OF WICKER LARGE",
+          "title_zh": "愛心藤編大號",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q061",
+      "q": "保冷野餐袋",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 5,
+      "n_grade1": 15,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.8472,
+      "hybrid_top3": [
+        {
+          "code": "21937",
+          "title_en": "STRAWBERRY   PICNIC BAG",
+          "title_zh": "草莓野餐袋",
+          "grade": 2
+        },
+        {
+          "code": "84873A",
+          "title_en": "FUNKY FLOWER PICNIC BAG FOR 4",
+          "title_zh": "FUNKY 花野餐袋 4",
+          "grade": 2
+        },
+        {
+          "code": "21936",
+          "title_en": "RED RETROSPOT PICNIC BAG",
+          "title_zh": "紅色復古圓點野餐袋",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21937",
+          "title_en": "STRAWBERRY   PICNIC BAG",
+          "title_zh": "草莓野餐袋",
+          "grade": 2
+        },
+        {
+          "code": "84873A",
+          "title_en": "FUNKY FLOWER PICNIC BAG FOR 4",
+          "title_zh": "FUNKY 花野餐袋 4",
+          "grade": 2
+        },
+        {
+          "code": "21936",
+          "title_en": "RED RETROSPOT PICNIC BAG",
+          "title_zh": "紅色復古圓點野餐袋",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q062",
+      "q": "食譜盒",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 4,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "21777",
+          "title_en": "RECIPE BOX WITH METAL HEART",
+          "title_zh": "食譜盒金屬愛心",
+          "grade": 2
+        },
+        {
+          "code": "22667",
+          "title_en": "RECIPE BOX RETROSPOT",
+          "title_zh": "食譜盒復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "22666",
+          "title_en": "RECIPE BOX PANTRY YELLOW DESIGN",
+          "title_zh": "食譜盒食品櫃黃色設計",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22667",
+          "title_en": "RECIPE BOX RETROSPOT",
+          "title_zh": "食譜盒復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "21777",
+          "title_en": "RECIPE BOX WITH METAL HEART",
+          "title_zh": "食譜盒金屬愛心",
+          "grade": 2
+        },
+        {
+          "code": "22666",
+          "title_en": "RECIPE BOX PANTRY YELLOW DESIGN",
+          "title_zh": "食譜盒食品櫃黃色設計",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q064",
+      "q": "澆花器",
+      "lang": "zh",
+      "type": "synonym",
+      "n_grade2": 12,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.9306,
+      "bm25_ndcg": 0.0,
+      "hybrid_top3": [
+        {
+          "code": "22477",
+          "title_en": "WATERING CAN GARDEN MARKER",
+          "title_zh": "澆水壺花園標示牌",
+          "grade": 2
+        },
+        {
+          "code": "22230",
+          "title_en": "JIGSAW TREE WITH WATERING CAN",
+          "title_zh": "拼圖樹澆水壺",
+          "grade": 2
+        },
+        {
+          "code": "84675",
+          "title_en": "FROG KING WATERING CAN",
+          "title_zh": "青蛙 KING 澆水壺",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q065",
+      "q": "OK繃",
+      "lang": "mixed",
+      "type": "exact",
+      "n_grade2": 6,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22555",
+          "title_en": "PLASTERS IN TIN STRONGMAN",
+          "title_zh": "OK繃鐵盒 STRONGMAN",
+          "grade": 2
+        },
+        {
+          "code": "22551",
+          "title_en": "PLASTERS IN TIN SPACEBOY",
+          "title_zh": "OK繃鐵盒 SPACEBOY",
+          "grade": 2
+        },
+        {
+          "code": "22553",
+          "title_en": "PLASTERS IN TIN SKULLS",
+          "title_zh": "OK繃鐵盒骷髏",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22551",
+          "title_en": "PLASTERS IN TIN SPACEBOY",
+          "title_zh": "OK繃鐵盒 SPACEBOY",
+          "grade": 2
+        },
+        {
+          "code": "22555",
+          "title_en": "PLASTERS IN TIN STRONGMAN",
+          "title_zh": "OK繃鐵盒 STRONGMAN",
+          "grade": 2
+        },
+        {
+          "code": "22553",
+          "title_en": "PLASTERS IN TIN SKULLS",
+          "title_zh": "OK繃鐵盒骷髏",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q067",
+      "q": "收納罐",
+      "lang": "zh",
+      "type": "exact",
+      "n_grade2": 9,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.7705,
+      "bm25_ndcg": 0.768,
+      "hybrid_top3": [
+        {
+          "code": "23020",
+          "title_en": "GLASS  SONGBIRD STORAGE JAR",
+          "title_zh": "玻璃 SONGBIRD 收納罐",
+          "grade": 2
+        },
+        {
+          "code": "23235",
+          "title_en": "STORAGE TIN VINTAGE LEAF",
+          "title_zh": "收納罐復古葉子",
+          "grade": 0
+        },
+        {
+          "code": "23186",
+          "title_en": "FRENCH STYLE STORAGE JAR CAFE",
+          "title_zh": "法式風格收納罐 CAFE",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23020",
+          "title_en": "GLASS  SONGBIRD STORAGE JAR",
+          "title_zh": "玻璃 SONGBIRD 收納罐",
+          "grade": 2
+        },
+        {
+          "code": "23235",
+          "title_en": "STORAGE TIN VINTAGE LEAF",
+          "title_zh": "收納罐復古葉子",
+          "grade": 0
+        },
+        {
+          "code": "23165",
+          "title_en": "LARGE CERAMIC TOP STORAGE JAR",
+          "title_zh": "大號陶瓷 TOP 收納罐",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q068",
+      "q": "紅色复古圆点午餐袋",
+      "lang": "zh",
+      "type": "simplified",
+      "n_grade2": 1,
+      "n_grade1": 13,
+      "hybrid_ndcg": 0.594,
+      "bm25_ndcg": 0.6007,
+      "hybrid_top3": [
+        {
+          "code": "20725",
+          "title_en": "LUNCH BAG RED RETROSPOT",
+          "title_zh": "午餐袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "21936",
+          "title_en": "RED RETROSPOT PICNIC BAG",
+          "title_zh": "紅色復古圓點野餐袋",
+          "grade": 0
+        },
+        {
+          "code": "23681",
+          "title_en": "LUNCH BAG RED VINTAGE DOILY",
+          "title_zh": "午餐袋紅色復古蕾絲紙墊",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "20725",
+          "title_en": "LUNCH BAG RED RETROSPOT",
+          "title_zh": "午餐袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "21936",
+          "title_en": "RED RETROSPOT PICNIC BAG",
+          "title_zh": "紅色復古圓點野餐袋",
+          "grade": 0
+        },
+        {
+          "code": "23681",
+          "title_en": "LUNCH BAG RED VINTAGE DOILY",
+          "title_zh": "午餐袋紅色復古蕾絲紙墊",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q070",
+      "q": "闹钟 绿色",
+      "lang": "zh",
+      "type": "simplified",
+      "n_grade2": 1,
+      "n_grade1": 7,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 2
+        },
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 1
+        },
+        {
+          "code": "22729",
+          "title_en": "ALARM CLOCK BAKELIKE ORANGE",
+          "title_zh": "鬧鐘 BAKELIKE 橘色",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 2
+        },
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 1
+        },
+        {
+          "code": "22729",
+          "title_en": "ALARM CLOCK BAKELIKE ORANGE",
+          "title_zh": "鬧鐘 BAKELIKE 橘色",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q071",
+      "q": "门垫",
+      "lang": "zh",
+      "type": "simplified",
+      "n_grade2": 34,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "48129",
+          "title_en": "DOORMAT TOPIARY",
+          "title_zh": "門墊 TOPIARY",
+          "grade": 2
+        },
+        {
+          "code": "22366",
+          "title_en": "DOORMAT AIRMAIL",
+          "title_zh": "門墊 AIRMAIL",
+          "grade": 2
+        },
+        {
+          "code": "48189",
+          "title_en": "DOOR MAT FRIENDSHIP",
+          "title_zh": "門墊 FRIENDSHIP",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22366",
+          "title_en": "DOORMAT AIRMAIL",
+          "title_zh": "門墊 AIRMAIL",
+          "grade": 2
+        },
+        {
+          "code": "48129",
+          "title_en": "DOORMAT TOPIARY",
+          "title_zh": "門墊 TOPIARY",
+          "grade": 2
+        },
+        {
+          "code": "48175",
+          "title_en": "DOOR MAT CAMOUFLAGE",
+          "title_zh": "門墊 CAMOUFLAGE",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q073",
+      "q": "钥匙扣",
+      "lang": "zh",
+      "type": "simplified",
+      "n_grade2": 13,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.52,
+      "bm25_ndcg": 0.3917,
+      "hybrid_top3": [
+        {
+          "code": "21901",
+          "title_en": "KEY FOB , BACK DOOR",
+          "title_zh": "鑰匙圈 BACK 門",
+          "grade": 2
+        },
+        {
+          "code": "21902",
+          "title_en": "KEY FOB , FRONT  DOOR",
+          "title_zh": "鑰匙圈 FRONT 門",
+          "grade": 2
+        },
+        {
+          "code": "85225",
+          "title_en": "BLING KEY RING STAND",
+          "title_zh": "BLING 鑰匙 RING 架",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "85225",
+          "title_en": "BLING KEY RING STAND",
+          "title_zh": "BLING 鑰匙 RING 架",
+          "grade": 0
+        },
+        {
+          "code": "21901",
+          "title_en": "KEY FOB , BACK DOOR",
+          "title_zh": "鑰匙圈 BACK 門",
+          "grade": 2
+        },
+        {
+          "code": "21902",
+          "title_en": "KEY FOB , FRONT  DOOR",
+          "title_zh": "鑰匙圈 FRONT 門",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q074",
+      "q": "餐巾纸 草莓",
+      "lang": "zh",
+      "type": "simplified",
+      "n_grade2": 1,
+      "n_grade1": 13,
+      "hybrid_ndcg": 0.4585,
+      "bm25_ndcg": 0.4585,
+      "hybrid_top3": [
+        {
+          "code": "21078",
+          "title_en": "SET/20 STRAWBERRY PAPER NAPKINS",
+          "title_zh": "草莓紙巾 20入組",
+          "grade": 2
+        },
+        {
+          "code": "21937",
+          "title_en": "STRAWBERRY   PICNIC BAG",
+          "title_zh": "草莓野餐袋",
+          "grade": 0
+        },
+        {
+          "code": "21559",
+          "title_en": "STRAWBERRY LUNCH BOX WITH CUTLERY",
+          "title_zh": "草莓便當盒餐具",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21078",
+          "title_en": "SET/20 STRAWBERRY PAPER NAPKINS",
+          "title_zh": "草莓紙巾 20入組",
+          "grade": 2
+        },
+        {
+          "code": "21937",
+          "title_en": "STRAWBERRY   PICNIC BAG",
+          "title_zh": "草莓野餐袋",
+          "grade": 0
+        },
+        {
+          "code": "21559",
+          "title_en": "STRAWBERRY LUNCH BOX WITH CUTLERY",
+          "title_zh": "草莓便當盒餐具",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q076",
+      "q": "熱水代",
+      "lang": "zh",
+      "type": "typo",
+      "n_grade2": 32,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "23358",
+          "title_en": "HOT STUFF HOT WATER BOTTLE",
+          "title_zh": "熱 STUFF 熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "84030C",
+          "title_en": "KNITTED RAINBOW HOT WATER BOTTLE",
+          "title_zh": "針織 RAINBOW 熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "23356",
+          "title_en": "LOVE HOT WATER BOTTLE",
+          "title_zh": "愛熱水袋",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23358",
+          "title_en": "HOT STUFF HOT WATER BOTTLE",
+          "title_zh": "熱 STUFF 熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "23356",
+          "title_en": "LOVE HOT WATER BOTTLE",
+          "title_zh": "愛熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "23357",
+          "title_en": "HOT WATER BOTTLE SEX BOMB",
+          "title_zh": "熱水袋 SEX BOMB",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q077",
+      "q": "報枕套",
+      "lang": "zh",
+      "type": "typo",
+      "n_grade2": 53,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "21925",
+          "title_en": "UNION STRIPE CUSHION COVER",
+          "title_zh": "UNION 條紋抱枕套",
+          "grade": 2
+        },
+        {
+          "code": "84311",
+          "title_en": "CAMOFLAGE CUSHION COVER",
+          "title_zh": "CAMOFLAGE 抱枕套",
+          "grade": 2
+        },
+        {
+          "code": "23394",
+          "title_en": "POSTE FRANCE CUSHION COVER",
+          "title_zh": "POSTE FRANCE 抱枕套",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "84311",
+          "title_en": "CAMOFLAGE CUSHION COVER",
+          "title_zh": "CAMOFLAGE 抱枕套",
+          "grade": 2
+        },
+        {
+          "code": "23394",
+          "title_en": "POSTE FRANCE CUSHION COVER",
+          "title_zh": "POSTE FRANCE 抱枕套",
+          "grade": 2
+        },
+        {
+          "code": "23395",
+          "title_en": "BELLE JARDINIERE CUSHION COVER",
+          "title_zh": "BELLE JARDINIERE 抱枕套",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q079",
+      "q": "燭抬 吊掛",
+      "lang": "zh",
+      "type": "typo",
+      "n_grade2": 17,
+      "n_grade1": 89,
+      "hybrid_ndcg": 0.9306,
+      "bm25_ndcg": 0.863,
+      "hybrid_top3": [
+        {
+          "code": "22789",
+          "title_en": "T-LIGHT HOLDER SWEETHEART HANGING",
+          "title_zh": "燭台甜心吊掛",
+          "grade": 2
+        },
+        {
+          "code": "23483",
+          "title_en": "HANGING  BUTTERFLY T-LIGHT HOLDER",
+          "title_zh": "吊掛蝴蝶燭台",
+          "grade": 2
+        },
+        {
+          "code": "21655",
+          "title_en": "HANGING RIDGE GLASS T-LIGHT HOLDER",
+          "title_zh": "吊掛 RIDGE 玻璃燭台",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22217",
+          "title_en": "T-LIGHT HOLDER HANGING LACE",
+          "title_zh": "燭台吊掛蕾絲",
+          "grade": 2
+        },
+        {
+          "code": "22789",
+          "title_en": "T-LIGHT HOLDER SWEETHEART HANGING",
+          "title_zh": "燭台甜心吊掛",
+          "grade": 2
+        },
+        {
+          "code": "23483",
+          "title_en": "HANGING  BUTTERFLY T-LIGHT HOLDER",
+          "title_zh": "吊掛蝴蝶燭台",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q080",
+      "q": "ＬＵＮＣＨ　ＢＡＧ　紅色",
+      "lang": "mixed",
+      "type": "fullwidth",
+      "n_grade2": 2,
+      "n_grade1": 12,
+      "hybrid_ndcg": 0.8411,
+      "bm25_ndcg": 0.7621,
+      "hybrid_top3": [
+        {
+          "code": "20725",
+          "title_en": "LUNCH BAG RED RETROSPOT",
+          "title_zh": "午餐袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "22384",
+          "title_en": "LUNCH BAG PINK POLKADOT",
+          "title_zh": "午餐袋粉紅色波卡圓點",
+          "grade": 1
+        },
+        {
+          "code": "23681",
+          "title_en": "LUNCH BAG RED VINTAGE DOILY",
+          "title_zh": "午餐袋紅色復古蕾絲紙墊",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "20725",
+          "title_en": "LUNCH BAG RED RETROSPOT",
+          "title_zh": "午餐袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "22384",
+          "title_en": "LUNCH BAG PINK POLKADOT",
+          "title_zh": "午餐袋粉紅色波卡圓點",
+          "grade": 1
+        },
+        {
+          "code": "23681",
+          "title_en": "LUNCH BAG RED VINTAGE DOILY",
+          "title_zh": "午餐袋紅色復古蕾絲紙墊",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q082",
+      "q": "３層蛋糕架",
+      "lang": "zh",
+      "type": "fullwidth",
+      "n_grade2": 4,
+      "n_grade1": 23,
+      "hybrid_ndcg": 0.9231,
+      "bm25_ndcg": 0.9231,
+      "hybrid_top3": [
+        {
+          "code": "22423",
+          "title_en": "REGENCY CAKESTAND 3 TIER",
+          "title_zh": "REGENCY 蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22776",
+          "title_en": "SWEETHEART CAKESTAND 3 TIER",
+          "title_zh": "甜心蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22890",
+          "title_en": "NOVELTY BISCUITS CAKE STAND 3 TIER",
+          "title_zh": "NOVELTY 餅乾蛋糕架 3 層",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22423",
+          "title_en": "REGENCY CAKESTAND 3 TIER",
+          "title_zh": "REGENCY 蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22776",
+          "title_en": "SWEETHEART CAKESTAND 3 TIER",
+          "title_zh": "甜心蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22890",
+          "title_en": "NOVELTY BISCUITS CAKE STAND 3 TIER",
+          "title_zh": "NOVELTY 餅乾蛋糕架 3 層",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q083",
+      "q": "８５１２３Ａ",
+      "lang": "en",
+      "type": "fullwidth",
+      "n_grade2": 1,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "85123A",
+          "title_en": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "title_zh": "白色吊掛愛心燭台",
+          "grade": 2
+        },
+        {
+          "code": "85023A",
+          "title_en": "CRYSTAL LARGE JEWELLED PHOTO FRAME",
+          "title_zh": "水晶大號鑲飾相框",
+          "grade": 0
+        },
+        {
+          "code": "85031A",
+          "title_en": "ROMANTIC IMAGES SCRAP BOOK SET",
+          "title_zh": "ROMANTIC IMAGES SCRAP 書組",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "85123A",
+          "title_en": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "title_zh": "白色吊掛愛心燭台",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q085",
+      "q": "２０入紙巾",
+      "lang": "zh",
+      "type": "fullwidth",
+      "n_grade2": 13,
+      "n_grade1": 1,
+      "hybrid_ndcg": 0.89,
+      "bm25_ndcg": 0.89,
+      "hybrid_top3": [
+        {
+          "code": "21081",
+          "title_en": "SET/20 POSIES PAPER NAPKINS",
+          "title_zh": "POSIES 紙巾 20入組",
+          "grade": 2
+        },
+        {
+          "code": "22613",
+          "title_en": "PACK OF 20 SPACEBOY NAPKINS",
+          "title_zh": "SPACEBOY 紙巾 20入",
+          "grade": 2
+        },
+        {
+          "code": "21076",
+          "title_en": "SET/20 COLLAGE PAPER NAPKIN",
+          "title_zh": "COLLAGE 紙紙巾 20入組",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22613",
+          "title_en": "PACK OF 20 SPACEBOY NAPKINS",
+          "title_zh": "SPACEBOY 紙巾 20入",
+          "grade": 2
+        },
+        {
+          "code": "21081",
+          "title_en": "SET/20 POSIES PAPER NAPKINS",
+          "title_zh": "POSIES 紙巾 20入組",
+          "grade": 2
+        },
+        {
+          "code": "21076",
+          "title_en": "SET/20 COLLAGE PAPER NAPKIN",
+          "title_zh": "COLLAGE 紙紙巾 20入組",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q086",
+      "q": "retrospot 便當盒",
+      "lang": "mixed",
+      "type": "mixed",
+      "n_grade2": 1,
+      "n_grade1": 8,
+      "hybrid_ndcg": 0.882,
+      "bm25_ndcg": 0.882,
+      "hybrid_top3": [
+        {
+          "code": "22629",
+          "title_en": "SPACEBOY LUNCH BOX",
+          "title_zh": "SPACEBOY 便當盒",
+          "grade": 1
+        },
+        {
+          "code": "22352",
+          "title_en": "LUNCH BOX WITH CUTLERY RETROSPOT",
+          "title_zh": "便當盒餐具復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "22659",
+          "title_en": "LUNCH BOX I LOVE LONDON",
+          "title_zh": "便當盒 I 愛倫敦",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22629",
+          "title_en": "SPACEBOY LUNCH BOX",
+          "title_zh": "SPACEBOY 便當盒",
+          "grade": 1
+        },
+        {
+          "code": "22352",
+          "title_en": "LUNCH BOX WITH CUTLERY RETROSPOT",
+          "title_zh": "便當盒餐具復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "22659",
+          "title_en": "LUNCH BOX I LOVE LONDON",
+          "title_zh": "便當盒 I 愛倫敦",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q088",
+      "q": "jumbo bag 貓頭鷹",
+      "lang": "mixed",
+      "type": "mixed",
+      "n_grade2": 1,
+      "n_grade1": 19,
+      "hybrid_ndcg": 0.4585,
+      "bm25_ndcg": 0.2893,
+      "hybrid_top3": [
+        {
+          "code": "20713",
+          "title_en": "JUMBO BAG OWLS",
+          "title_zh": "超大購物袋貓頭鷹",
+          "grade": 2
+        },
+        {
+          "code": "20721",
+          "title_en": "OWLS CHARLOTTE BAG",
+          "title_zh": "貓頭鷹 CHARLOTTE 袋",
+          "grade": 0
+        },
+        {
+          "code": "21026",
+          "title_en": "SPACE OWL",
+          "title_zh": "SPACE 貓頭鷹",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "20721",
+          "title_en": "OWLS CHARLOTTE BAG",
+          "title_zh": "貓頭鷹 CHARLOTTE 袋",
+          "grade": 0
+        },
+        {
+          "code": "20713",
+          "title_en": "JUMBO BAG OWLS",
+          "title_zh": "超大購物袋貓頭鷹",
+          "grade": 2
+        },
+        {
+          "code": "21026",
+          "title_en": "SPACE OWL",
+          "title_zh": "SPACE 貓頭鷹",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q089",
+      "q": "regency 茶杯 粉紅",
+      "lang": "mixed",
+      "type": "mixed",
+      "n_grade2": 1,
+      "n_grade1": 4,
+      "hybrid_ndcg": 0.8985,
+      "bm25_ndcg": 0.913,
+      "hybrid_top3": [
+        {
+          "code": "22698",
+          "title_en": "PINK REGENCY TEACUP AND SAUCER",
+          "title_zh": "粉紅色 REGENCY 茶杯茶碟",
+          "grade": 2
+        },
+        {
+          "code": "22697",
+          "title_en": "GREEN REGENCY TEACUP AND SAUCER",
+          "title_zh": "綠色 REGENCY 茶杯茶碟",
+          "grade": 1
+        },
+        {
+          "code": "22699",
+          "title_en": "ROSES REGENCY TEACUP AND SAUCER",
+          "title_zh": "玫瑰 REGENCY 茶杯茶碟",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22698",
+          "title_en": "PINK REGENCY TEACUP AND SAUCER",
+          "title_zh": "粉紅色 REGENCY 茶杯茶碟",
+          "grade": 2
+        },
+        {
+          "code": "22697",
+          "title_en": "GREEN REGENCY TEACUP AND SAUCER",
+          "title_zh": "綠色 REGENCY 茶杯茶碟",
+          "grade": 1
+        },
+        {
+          "code": "22699",
+          "title_en": "ROSES REGENCY TEACUP AND SAUCER",
+          "title_zh": "玫瑰 REGENCY 茶杯茶碟",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q091",
+      "q": "LED 小夜燈",
+      "lang": "mixed",
+      "type": "mixed",
+      "n_grade2": 1,
+      "n_grade1": 1,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "21731",
+          "title_en": "RED TOADSTOOL LED NIGHT LIGHT",
+          "title_zh": "紅色毒菇 LED 小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "23084",
+          "title_en": "RABBIT NIGHT LIGHT",
+          "title_zh": "兔子小夜燈",
+          "grade": 1
+        },
+        {
+          "code": "23109",
+          "title_en": "PACK OF SIX LED TEA LIGHTS",
+          "title_zh": "入 SIX LED 小蠟燭",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21731",
+          "title_en": "RED TOADSTOOL LED NIGHT LIGHT",
+          "title_zh": "紅色毒菇 LED 小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "23084",
+          "title_en": "RABBIT NIGHT LIGHT",
+          "title_zh": "兔子小夜燈",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q092",
+      "q": "bakelike 鬧鐘 橘色",
+      "lang": "mixed",
+      "type": "mixed",
+      "n_grade2": 1,
+      "n_grade1": 7,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.947,
+      "hybrid_top3": [
+        {
+          "code": "22729",
+          "title_en": "ALARM CLOCK BAKELIKE ORANGE",
+          "title_zh": "鬧鐘 BAKELIKE 橘色",
+          "grade": 2
+        },
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 1
+        },
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22729",
+          "title_en": "ALARM CLOCK BAKELIKE ORANGE",
+          "title_zh": "鬧鐘 BAKELIKE 橘色",
+          "grade": 2
+        },
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 1
+        },
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q094",
+      "q": "jumbo bag red retrospot",
+      "lang": "en",
+      "type": "exact",
+      "n_grade2": 1,
+      "n_grade1": 19,
+      "hybrid_ndcg": 0.5067,
+      "bm25_ndcg": 0.5486,
+      "hybrid_top3": [
+        {
+          "code": "85099B",
+          "title_en": "JUMBO BAG RED RETROSPOT",
+          "title_zh": "超大購物袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "20724",
+          "title_en": "RED RETROSPOT CHARLOTTE BAG",
+          "title_zh": "紅色復古圓點 CHARLOTTE 袋",
+          "grade": 0
+        },
+        {
+          "code": "20725",
+          "title_en": "LUNCH BAG RED RETROSPOT",
+          "title_zh": "午餐袋紅色復古圓點",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "85099B",
+          "title_en": "JUMBO BAG RED RETROSPOT",
+          "title_zh": "超大購物袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "20724",
+          "title_en": "RED RETROSPOT CHARLOTTE BAG",
+          "title_zh": "紅色復古圓點 CHARLOTTE 袋",
+          "grade": 0
+        },
+        {
+          "code": "20725",
+          "title_en": "LUNCH BAG RED RETROSPOT",
+          "title_zh": "午餐袋紅色復古圓點",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q095",
+      "q": "white hanging heart t-light holder",
+      "lang": "en",
+      "type": "exact",
+      "n_grade2": 1,
+      "n_grade1": 74,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "85123A",
+          "title_en": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "title_zh": "白色吊掛愛心燭台",
+          "grade": 2
+        },
+        {
+          "code": "21814",
+          "title_en": "HEART T-LIGHT HOLDER",
+          "title_zh": "愛心燭台",
+          "grade": 1
+        },
+        {
+          "code": "84970S",
+          "title_en": "HANGING HEART ZINC T-LIGHT HOLDER",
+          "title_zh": "吊掛愛心鋅製燭台",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "85123A",
+          "title_en": "WHITE HANGING HEART T-LIGHT HOLDER",
+          "title_zh": "白色吊掛愛心燭台",
+          "grade": 2
+        },
+        {
+          "code": "21814",
+          "title_en": "HEART T-LIGHT HOLDER",
+          "title_zh": "愛心燭台",
+          "grade": 1
+        },
+        {
+          "code": "85118",
+          "title_en": "HEART T-LIGHT HOLDER",
+          "title_zh": "愛心燭台",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q097",
+      "q": "alarm clock pink",
+      "lang": "en",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 7,
+      "hybrid_ndcg": 0.9976,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22728",
+          "title_en": "ALARM CLOCK BAKELIKE PINK",
+          "title_zh": "鬧鐘 BAKELIKE 粉紅色",
+          "grade": 2
+        },
+        {
+          "code": "81985A",
+          "title_en": "ICON ALARM CLOCK,FUSCHIA  PIN UP",
+          "title_zh": "ICON 鬧鐘 FUSCHIA PIN UP",
+          "grade": 1
+        },
+        {
+          "code": "22729",
+          "title_en": "ALARM CLOCK BAKELIKE ORANGE",
+          "title_zh": "鬧鐘 BAKELIKE 橘色",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22728",
+          "title_en": "ALARM CLOCK BAKELIKE PINK",
+          "title_zh": "鬧鐘 BAKELIKE 粉紅色",
+          "grade": 2
+        },
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 1
+        },
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q098",
+      "q": "ivory alarm clock",
+      "lang": "en",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 7,
+      "hybrid_ndcg": 0.9708,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22730",
+          "title_en": "ALARM CLOCK BAKELIKE IVORY",
+          "title_zh": "鬧鐘 BAKELIKE 象牙白",
+          "grade": 2
+        },
+        {
+          "code": "81985A",
+          "title_en": "ICON ALARM CLOCK,FUSCHIA  PIN UP",
+          "title_zh": "ICON 鬧鐘 FUSCHIA PIN UP",
+          "grade": 1
+        },
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22730",
+          "title_en": "ALARM CLOCK BAKELIKE IVORY",
+          "title_zh": "鬧鐘 BAKELIKE 象牙白",
+          "grade": 2
+        },
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 1
+        },
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q100",
+      "q": "dinosaur lunch box",
+      "lang": "en",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 8,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "21561",
+          "title_en": "DINOSAUR LUNCH BOX WITH CUTLERY",
+          "title_zh": "恐龍便當盒餐具",
+          "grade": 2
+        },
+        {
+          "code": "22629",
+          "title_en": "SPACEBOY LUNCH BOX",
+          "title_zh": "SPACEBOY 便當盒",
+          "grade": 1
+        },
+        {
+          "code": "21558",
+          "title_en": "SKULL LUNCH BOX WITH CUTLERY",
+          "title_zh": "骷髏便當盒餐具",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "21561",
+          "title_en": "DINOSAUR LUNCH BOX WITH CUTLERY",
+          "title_zh": "恐龍便當盒餐具",
+          "grade": 2
+        },
+        {
+          "code": "22629",
+          "title_en": "SPACEBOY LUNCH BOX",
+          "title_zh": "SPACEBOY 便當盒",
+          "grade": 1
+        },
+        {
+          "code": "22659",
+          "title_en": "LUNCH BOX I LOVE LONDON",
+          "title_zh": "便當盒 I 愛倫敦",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q101",
+      "q": "doormat union flag",
+      "lang": "en",
+      "type": "exact",
+      "n_grade2": 2,
+      "n_grade1": 25,
+      "hybrid_ndcg": 0.5884,
+      "bm25_ndcg": 0.5056,
+      "hybrid_top3": [
+        {
+          "code": "48138",
+          "title_en": "DOORMAT UNION FLAG",
+          "title_zh": "門墊英國國旗",
+          "grade": 2
+        },
+        {
+          "code": "77101A",
+          "title_en": "UNION FLAG WINDSOCK",
+          "title_zh": "英國國旗 WINDSOCK",
+          "grade": 0
+        },
+        {
+          "code": "21922",
+          "title_en": "UNION STRIPE WITH FRINGE  HAMMOCK",
+          "title_zh": "UNION 條紋 FRINGE 吊床",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "48138",
+          "title_en": "DOORMAT UNION FLAG",
+          "title_zh": "門墊英國國旗",
+          "grade": 2
+        },
+        {
+          "code": "77101A",
+          "title_en": "UNION FLAG WINDSOCK",
+          "title_zh": "英國國旗 WINDSOCK",
+          "grade": 0
+        },
+        {
+          "code": "22207",
+          "title_en": "FRYING PAN UNION FLAG",
+          "title_zh": "FRYING PAN 英國國旗",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q103",
+      "q": "3 tier cake stand",
+      "lang": "en",
+      "type": "attribute",
+      "n_grade2": 4,
+      "n_grade1": 23,
+      "hybrid_ndcg": 0.7274,
+      "bm25_ndcg": 0.6133,
+      "hybrid_top3": [
+        {
+          "code": "22890",
+          "title_en": "NOVELTY BISCUITS CAKE STAND 3 TIER",
+          "title_zh": "NOVELTY 餅乾蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22236",
+          "title_en": "CAKE STAND 3 TIER MAGIC GARDEN",
+          "title_zh": "蛋糕架 3 層魔法花園",
+          "grade": 2
+        },
+        {
+          "code": "22839",
+          "title_en": "3 TIER CAKE TIN GREEN AND CREAM",
+          "title_zh": "3 層蛋糕模綠色米白色",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22890",
+          "title_en": "NOVELTY BISCUITS CAKE STAND 3 TIER",
+          "title_zh": "NOVELTY 餅乾蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22236",
+          "title_en": "CAKE STAND 3 TIER MAGIC GARDEN",
+          "title_zh": "蛋糕架 3 層魔法花園",
+          "grade": 2
+        },
+        {
+          "code": "84782B",
+          "title_en": "BLACK 3 TIER GLASS PLATE STAND",
+          "title_zh": "黑色 3 層玻璃盤子架",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q104",
+      "q": "afternoon tea stand",
+      "lang": "en",
+      "type": "synonym",
+      "n_grade2": 27,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.2201,
+      "bm25_ndcg": 0.2201,
+      "hybrid_top3": [
+        {
+          "code": "37503",
+          "title_en": "TEA TIME CAKE STAND IN GIFT BOX",
+          "title_zh": "茶時光蛋糕架禮物盒",
+          "grade": 2
+        },
+        {
+          "code": "22765",
+          "title_en": "NEWSPAPER STAND",
+          "title_zh": "NEWSPAPER 架",
+          "grade": 0
+        },
+        {
+          "code": "40018E",
+          "title_en": "TEA TIME PAPER LANTERNS",
+          "title_zh": "茶時光紙燈籠",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "37503",
+          "title_en": "TEA TIME CAKE STAND IN GIFT BOX",
+          "title_zh": "茶時光蛋糕架禮物盒",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q106",
+      "q": "tealight holder zinc",
+      "lang": "en",
+      "type": "synonym",
+      "n_grade2": 8,
+      "n_grade1": 67,
+      "hybrid_ndcg": 0.7018,
+      "bm25_ndcg": 0.616,
+      "hybrid_top3": [
+        {
+          "code": "22460",
+          "title_en": "EMBOSSED GLASS TEALIGHT HOLDER",
+          "title_zh": "浮雕玻璃燭台",
+          "grade": 0
+        },
+        {
+          "code": "22252",
+          "title_en": "BIRDCAGE DECORATION TEALIGHT HOLDER",
+          "title_zh": "鳥籠裝飾燭台",
+          "grade": 0
+        },
+        {
+          "code": "20846",
+          "title_en": "ZINC HEART LATTICE T-LIGHT HOLDER",
+          "title_zh": "鋅製愛心 LATTICE 燭台",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22252",
+          "title_en": "BIRDCAGE DECORATION TEALIGHT HOLDER",
+          "title_zh": "鳥籠裝飾燭台",
+          "grade": 0
+        },
+        {
+          "code": "22460",
+          "title_en": "EMBOSSED GLASS TEALIGHT HOLDER",
+          "title_zh": "浮雕玻璃燭台",
+          "grade": 0
+        },
+        {
+          "code": "23086",
+          "title_en": "ZINC  STAR T-LIGHT HOLDER",
+          "title_zh": "鋅製星星燭台",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q107",
+      "q": "night light",
+      "lang": "en",
+      "type": "exact",
+      "n_grade2": 2,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "23084",
+          "title_en": "RABBIT NIGHT LIGHT",
+          "title_zh": "兔子小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "21731",
+          "title_en": "RED TOADSTOOL LED NIGHT LIGHT",
+          "title_zh": "紅色毒菇 LED 小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "22179",
+          "title_en": "SET 10 LIGHTS NIGHT OWL",
+          "title_zh": "燈夜晚貓頭鷹 10入組",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23084",
+          "title_en": "RABBIT NIGHT LIGHT",
+          "title_zh": "兔子小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "21731",
+          "title_en": "RED TOADSTOOL LED NIGHT LIGHT",
+          "title_zh": "紅色毒菇 LED 小夜燈",
+          "grade": 2
+        },
+        {
+          "code": "22179",
+          "title_en": "SET 10 LIGHTS NIGHT OWL",
+          "title_zh": "燈夜晚貓頭鷹 10入組",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q109",
+      "q": "pillow case",
+      "lang": "en",
+      "type": "synonym",
+      "n_grade2": 53,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.0,
+      "bm25_ndcg": 0.0,
+      "hybrid_top3": [
+        {
+          "code": "20865",
+          "title_en": "PATCHWORK PENCIL CASE BUTTERFLY",
+          "title_zh": "PATCHWORK 鉛筆盒蝴蝶",
+          "grade": 0
+        },
+        {
+          "code": "20864",
+          "title_en": "DENIM PATCH PENCIL CASE BUTTERFLY",
+          "title_zh": "DENIM PATCH 鉛筆盒蝴蝶",
+          "grade": 0
+        },
+        {
+          "code": "22445",
+          "title_en": "PENCIL CASE LIFE IS BEAUTIFUL",
+          "title_zh": "鉛筆盒生活 BEAUTIFUL",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "20865",
+          "title_en": "PATCHWORK PENCIL CASE BUTTERFLY",
+          "title_zh": "PATCHWORK 鉛筆盒蝴蝶",
+          "grade": 0
+        },
+        {
+          "code": "22445",
+          "title_en": "PENCIL CASE LIFE IS BEAUTIFUL",
+          "title_zh": "鉛筆盒生活 BEAUTIFUL",
+          "grade": 0
+        },
+        {
+          "code": "20864",
+          "title_en": "DENIM PATCH PENCIL CASE BUTTERFLY",
+          "title_zh": "DENIM PATCH 鉛筆盒蝴蝶",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q110",
+      "q": "kids umbrella",
+      "lang": "en",
+      "type": "synonym",
+      "n_grade2": 6,
+      "n_grade1": 12,
+      "hybrid_ndcg": 0.9298,
+      "bm25_ndcg": 0.1814,
+      "hybrid_top3": [
+        {
+          "code": "20683",
+          "title_en": "RAIN GIRL CHILDS UMBRELLA",
+          "title_zh": "RAIN 女孩兒童雨傘",
+          "grade": 2
+        },
+        {
+          "code": "20686",
+          "title_en": "DOLLY MIXTURE CHILDREN'S UMBRELLA",
+          "title_zh": "娃娃 MIXTURE 兒童雨傘",
+          "grade": 2
+        },
+        {
+          "code": "20680",
+          "title_en": "PINK FLOWERS CHILDS UMBRELLA",
+          "title_zh": "粉紅色花兒童雨傘",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "84529B",
+          "title_en": "BLUE KNITTED KID'S RUCKSACK",
+          "title_zh": "藍色針織 KID'S RUCKSACK",
+          "grade": 0
+        },
+        {
+          "code": "21788",
+          "title_en": "KIDS RAIN MAC BLUE",
+          "title_zh": "兒童 RAIN MAC 藍色",
+          "grade": 0
+        },
+        {
+          "code": "21789",
+          "title_en": "KIDS RAIN MAC PINK",
+          "title_zh": "兒童 RAIN MAC 粉紅色",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q112",
+      "q": "coffee mug",
+      "lang": "en",
+      "type": "exact",
+      "n_grade2": 91,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22971",
+          "title_en": "QUEENS GUARD COFFEE MUG",
+          "title_zh": "QUEENS GUARD 咖啡杯",
+          "grade": 2
+        },
+        {
+          "code": "21869",
+          "title_en": "POTTING SHED COFFEE MUG",
+          "title_zh": "盆栽小屋咖啡杯",
+          "grade": 2
+        },
+        {
+          "code": "22302",
+          "title_en": "COFFEE MUG PEARS  DESIGN",
+          "title_zh": "咖啡杯梨子設計",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22971",
+          "title_en": "QUEENS GUARD COFFEE MUG",
+          "title_zh": "QUEENS GUARD 咖啡杯",
+          "grade": 2
+        },
+        {
+          "code": "22970",
+          "title_en": "LONDON BUS COFFEE MUG",
+          "title_zh": "倫敦 BUS 咖啡杯",
+          "grade": 2
+        },
+        {
+          "code": "21869",
+          "title_en": "POTTING SHED COFFEE MUG",
+          "title_zh": "盆栽小屋咖啡杯",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q113",
+      "q": "teacup and saucer",
+      "lang": "en",
+      "type": "exact",
+      "n_grade2": 4,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.962,
+      "hybrid_top3": [
+        {
+          "code": "22699",
+          "title_en": "ROSES REGENCY TEACUP AND SAUCER",
+          "title_zh": "玫瑰 REGENCY 茶杯茶碟",
+          "grade": 2
+        },
+        {
+          "code": "22697",
+          "title_en": "GREEN REGENCY TEACUP AND SAUCER",
+          "title_zh": "綠色 REGENCY 茶杯茶碟",
+          "grade": 2
+        },
+        {
+          "code": "22698",
+          "title_en": "PINK REGENCY TEACUP AND SAUCER",
+          "title_zh": "粉紅色 REGENCY 茶杯茶碟",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22697",
+          "title_en": "GREEN REGENCY TEACUP AND SAUCER",
+          "title_zh": "綠色 REGENCY 茶杯茶碟",
+          "grade": 2
+        },
+        {
+          "code": "22699",
+          "title_en": "ROSES REGENCY TEACUP AND SAUCER",
+          "title_zh": "玫瑰 REGENCY 茶杯茶碟",
+          "grade": 2
+        },
+        {
+          "code": "22698",
+          "title_en": "PINK REGENCY TEACUP AND SAUCER",
+          "title_zh": "粉紅色 REGENCY 茶杯茶碟",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q115",
+      "q": "slate chalkboard heart",
+      "lang": "en",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 5,
+      "hybrid_ndcg": 0.9822,
+      "bm25_ndcg": 0.7787,
+      "hybrid_top3": [
+        {
+          "code": "22457",
+          "title_en": "NATURAL SLATE HEART CHALKBOARD",
+          "title_zh": "原色石板愛心黑板",
+          "grade": 2
+        },
+        {
+          "code": "22456",
+          "title_en": "NATURAL SLATE CHALKBOARD LARGE",
+          "title_zh": "原色石板黑板大號",
+          "grade": 1
+        },
+        {
+          "code": "22488",
+          "title_en": "NATURAL SLATE RECTANGLE CHALKBOARD",
+          "title_zh": "原色石板長方形黑板",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22457",
+          "title_en": "NATURAL SLATE HEART CHALKBOARD",
+          "title_zh": "原色石板愛心黑板",
+          "grade": 2
+        },
+        {
+          "code": "22456",
+          "title_en": "NATURAL SLATE CHALKBOARD LARGE",
+          "title_zh": "原色石板黑板大號",
+          "grade": 1
+        },
+        {
+          "code": "22488",
+          "title_en": "NATURAL SLATE RECTANGLE CHALKBOARD",
+          "title_zh": "原色石板長方形黑板",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q116",
+      "q": "hand warmer owl",
+      "lang": "en",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 7,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22865",
+          "title_en": "HAND WARMER OWL DESIGN",
+          "title_zh": "暖手寶貓頭鷹設計",
+          "grade": 2
+        },
+        {
+          "code": "22867",
+          "title_en": "HAND WARMER BIRD DESIGN",
+          "title_zh": "暖手寶小鳥設計",
+          "grade": 1
+        },
+        {
+          "code": "70007",
+          "title_en": "HI TEC ALPINE HAND WARMER",
+          "title_zh": "HI TEC ALPINE 暖手寶",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22865",
+          "title_en": "HAND WARMER OWL DESIGN",
+          "title_zh": "暖手寶貓頭鷹設計",
+          "grade": 2
+        },
+        {
+          "code": "70007",
+          "title_en": "HI TEC ALPINE HAND WARMER",
+          "title_zh": "HI TEC ALPINE 暖手寶",
+          "grade": 1
+        },
+        {
+          "code": "22633",
+          "title_en": "HAND WARMER UNION JACK",
+          "title_zh": "暖手寶英國國旗",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q118",
+      "q": "cupcake cases",
+      "lang": "en",
+      "type": "synonym",
+      "n_grade2": 19,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.7799,
+      "bm25_ndcg": 0.1993,
+      "hybrid_top3": [
+        {
+          "code": "22938",
+          "title_en": "CUPCAKE LACE PAPER SET 6",
+          "title_zh": "杯子蛋糕蕾絲紙 6入組",
+          "grade": 0
+        },
+        {
+          "code": "22417",
+          "title_en": "PACK OF 60 SPACEBOY CAKE CASES",
+          "title_zh": "SPACEBOY 蛋糕紙杯 60入",
+          "grade": 2
+        },
+        {
+          "code": "22956",
+          "title_en": "36 FOIL HEART CAKE CASES",
+          "title_zh": "36 FOIL 愛心蛋糕紙杯",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22938",
+          "title_en": "CUPCAKE LACE PAPER SET 6",
+          "title_zh": "杯子蛋糕蕾絲紙 6入組",
+          "grade": 0
+        },
+        {
+          "code": "84993A",
+          "title_en": "75 GREEN PETIT FOUR CASES",
+          "title_zh": "75 綠色 PETIT FOUR 盒",
+          "grade": 0
+        },
+        {
+          "code": "84993B",
+          "title_en": "75 BLACK PETIT FOUR CASES",
+          "title_zh": "75 黑色 PETIT FOUR 盒",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q119",
+      "q": "christmas napkins",
+      "lang": "en",
+      "type": "exact",
+      "n_grade2": 1,
+      "n_grade1": 13,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22909",
+          "title_en": "SET OF 20 VINTAGE CHRISTMAS NAPKINS",
+          "title_zh": "復古聖誕紙巾 20入組",
+          "grade": 2
+        },
+        {
+          "code": "22613",
+          "title_en": "PACK OF 20 SPACEBOY NAPKINS",
+          "title_zh": "SPACEBOY 紙巾 20入",
+          "grade": 1
+        },
+        {
+          "code": "21989",
+          "title_en": "PACK OF 20 SKULL PAPER NAPKINS",
+          "title_zh": "骷髏紙巾 20入",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22909",
+          "title_en": "SET OF 20 VINTAGE CHRISTMAS NAPKINS",
+          "title_zh": "復古聖誕紙巾 20入組",
+          "grade": 2
+        },
+        {
+          "code": "22613",
+          "title_en": "PACK OF 20 SPACEBOY NAPKINS",
+          "title_zh": "SPACEBOY 紙巾 20入",
+          "grade": 1
+        },
+        {
+          "code": "21081",
+          "title_en": "SET/20 POSIES PAPER NAPKINS",
+          "title_zh": "POSIES 紙巾 20入組",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q121",
+      "q": "diner wall clock blue",
+      "lang": "en",
+      "type": "attribute",
+      "n_grade2": 1,
+      "n_grade1": 16,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22192",
+          "title_en": "BLUE DINER WALL CLOCK",
+          "title_zh": "藍色餐館掛鐘",
+          "grade": 2
+        },
+        {
+          "code": "22193",
+          "title_en": "RED DINER WALL CLOCK",
+          "title_zh": "紅色餐館掛鐘",
+          "grade": 1
+        },
+        {
+          "code": "23342",
+          "title_en": "MINT DINER WALL CLOCK",
+          "title_zh": "薄荷餐館掛鐘",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22192",
+          "title_en": "BLUE DINER WALL CLOCK",
+          "title_zh": "藍色餐館掛鐘",
+          "grade": 2
+        },
+        {
+          "code": "22193",
+          "title_en": "RED DINER WALL CLOCK",
+          "title_zh": "紅色餐館掛鐘",
+          "grade": 1
+        },
+        {
+          "code": "22194",
+          "title_en": "BLACK DINER WALL CLOCK",
+          "title_zh": "黑色餐館掛鐘",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q122",
+      "q": "kitchen towels",
+      "lang": "en",
+      "type": "synonym",
+      "n_grade2": 14,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.7702,
+      "bm25_ndcg": 0.5353,
+      "hybrid_top3": [
+        {
+          "code": "22124",
+          "title_en": "SET OF 2 TEA TOWELS PING MICROWAVE",
+          "title_zh": "擦碗布 PING MICROWAVE 2入組",
+          "grade": 2
+        },
+        {
+          "code": "47556B",
+          "title_en": "TEA TIME TEA TOWELS",
+          "title_zh": "茶時光擦碗布",
+          "grade": 2
+        },
+        {
+          "code": "22122",
+          "title_en": "SET OF 2 FANCY FONT TEA TOWELS",
+          "title_zh": "FANCY FONT 擦碗布 2入組",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "47556B",
+          "title_en": "TEA TIME TEA TOWELS",
+          "title_zh": "茶時光擦碗布",
+          "grade": 2
+        },
+        {
+          "code": "22122",
+          "title_en": "SET OF 2 FANCY FONT TEA TOWELS",
+          "title_zh": "FANCY FONT 擦碗布 2入組",
+          "grade": 2
+        },
+        {
+          "code": "22124",
+          "title_en": "SET OF 2 TEA TOWELS PING MICROWAVE",
+          "title_zh": "擦碗布 PING MICROWAVE 2入組",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q124",
+      "q": "picnic basket",
+      "lang": "en",
+      "type": "exact",
+      "n_grade2": 3,
+      "n_grade1": 17,
+      "hybrid_ndcg": 0.9254,
+      "bm25_ndcg": 0.8693,
+      "hybrid_top3": [
+        {
+          "code": "22502",
+          "title_en": "PICNIC BASKET WICKER SMALL",
+          "title_zh": "野餐籃藤編小號",
+          "grade": 2
+        },
+        {
+          "code": "22501",
+          "title_en": "PICNIC BASKET WICKER LARGE",
+          "title_zh": "野餐籃藤編大號",
+          "grade": 2
+        },
+        {
+          "code": "47581B",
+          "title_en": "FAIRY CAKE WICKER PICNIC BASKET",
+          "title_zh": "精靈蛋糕藤編野餐籃",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22501",
+          "title_en": "PICNIC BASKET WICKER LARGE",
+          "title_zh": "野餐籃藤編大號",
+          "grade": 2
+        },
+        {
+          "code": "22502",
+          "title_en": "PICNIC BASKET WICKER SMALL",
+          "title_zh": "野餐籃藤編小號",
+          "grade": 2
+        },
+        {
+          "code": "47581B",
+          "title_en": "FAIRY CAKE WICKER PICNIC BASKET",
+          "title_zh": "精靈蛋糕藤編野餐籃",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q125",
+      "q": "band aids tin",
+      "lang": "en",
+      "type": "synonym",
+      "n_grade2": 6,
+      "n_grade1": 0,
+      "hybrid_ndcg": 0.3041,
+      "bm25_ndcg": 0.0,
+      "hybrid_top3": [
+        {
+          "code": "90170",
+          "title_en": "DAISY HAIR BAND",
+          "title_zh": "雛菊 HAIR BAND",
+          "grade": 0
+        },
+        {
+          "code": "90174",
+          "title_en": "BUTTERFLY HAIR BAND",
+          "title_zh": "蝴蝶 HAIR BAND",
+          "grade": 0
+        },
+        {
+          "code": "21906",
+          "title_en": "PHARMACIE FIRST AID TIN",
+          "title_zh": "PHARMACIE FIRST AID 鐵盒",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q127",
+      "q": "jumbo bga red",
+      "lang": "en",
+      "type": "typo",
+      "n_grade2": 2,
+      "n_grade1": 18,
+      "hybrid_ndcg": 0.8903,
+      "bm25_ndcg": 0.6268,
+      "hybrid_top3": [
+        {
+          "code": "85099B",
+          "title_en": "JUMBO BAG RED RETROSPOT",
+          "title_zh": "超大購物袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "23582",
+          "title_en": "VINTAGE DOILY JUMBO BAG RED",
+          "title_zh": "復古蕾絲紙墊超大購物袋紅色",
+          "grade": 2
+        },
+        {
+          "code": "22411",
+          "title_en": "JUMBO SHOPPER VINTAGE RED PAISLEY",
+          "title_zh": "超大購物袋復古紅色變形蟲花紋",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "85099B",
+          "title_en": "JUMBO BAG RED RETROSPOT",
+          "title_zh": "超大購物袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "23582",
+          "title_en": "VINTAGE DOILY JUMBO BAG RED",
+          "title_zh": "復古蕾絲紙墊超大購物袋紅色",
+          "grade": 2
+        },
+        {
+          "code": "22411",
+          "title_en": "JUMBO SHOPPER VINTAGE RED PAISLEY",
+          "title_zh": "超大購物袋復古紅色變形蟲花紋",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q128",
+      "q": "retrospt lunch bag",
+      "lang": "en",
+      "type": "typo",
+      "n_grade2": 1,
+      "n_grade1": 13,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.7864,
+      "hybrid_top3": [
+        {
+          "code": "20725",
+          "title_en": "LUNCH BAG RED RETROSPOT",
+          "title_zh": "午餐袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "20726",
+          "title_en": "LUNCH BAG WOODLAND",
+          "title_zh": "午餐袋森林",
+          "grade": 1
+        },
+        {
+          "code": "22382",
+          "title_en": "LUNCH BAG SPACEBOY DESIGN",
+          "title_zh": "午餐袋 SPACEBOY 設計",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "20726",
+          "title_en": "LUNCH BAG WOODLAND",
+          "title_zh": "午餐袋森林",
+          "grade": 1
+        },
+        {
+          "code": "22382",
+          "title_en": "LUNCH BAG SPACEBOY DESIGN",
+          "title_zh": "午餐袋 SPACEBOY 設計",
+          "grade": 1
+        },
+        {
+          "code": "22383",
+          "title_en": "LUNCH BAG SUKI  DESIGN",
+          "title_zh": "午餐袋 SUKI 設計",
+          "grade": 1
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q130",
+      "q": "hot water botle",
+      "lang": "en",
+      "type": "typo",
+      "n_grade2": 32,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "23358",
+          "title_en": "HOT STUFF HOT WATER BOTTLE",
+          "title_zh": "熱 STUFF 熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "23356",
+          "title_en": "LOVE HOT WATER BOTTLE",
+          "title_zh": "愛熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "84029D",
+          "title_en": "LEOPARD PRINT HOT WATER BOTTLE",
+          "title_zh": "LEOPARD 印花熱水袋",
+          "grade": 2
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "23358",
+          "title_en": "HOT STUFF HOT WATER BOTTLE",
+          "title_zh": "熱 STUFF 熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "23356",
+          "title_en": "LOVE HOT WATER BOTTLE",
+          "title_zh": "愛熱水袋",
+          "grade": 2
+        },
+        {
+          "code": "23357",
+          "title_en": "HOT WATER BOTTLE SEX BOMB",
+          "title_zh": "熱水袋 SEX BOMB",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q131",
+      "q": "alarm clok red",
+      "lang": "en",
+      "type": "typo",
+      "n_grade2": 1,
+      "n_grade1": 7,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 0.5039,
+      "hybrid_top3": [
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 2
+        },
+        {
+          "code": "22726",
+          "title_en": "ALARM CLOCK BAKELIKE GREEN",
+          "title_zh": "鬧鐘 BAKELIKE 綠色",
+          "grade": 1
+        },
+        {
+          "code": "22728",
+          "title_en": "ALARM CLOCK BAKELIKE PINK",
+          "title_zh": "鬧鐘 BAKELIKE 粉紅色",
+          "grade": 1
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22727",
+          "title_en": "ALARM CLOCK BAKELIKE RED",
+          "title_zh": "鬧鐘 BAKELIKE 紅色",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q133",
+      "q": "85099B",
+      "lang": "en",
+      "type": "code",
+      "n_grade2": 1,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "85099B",
+          "title_en": "JUMBO BAG RED RETROSPOT",
+          "title_zh": "超大購物袋紅色復古圓點",
+          "grade": 2
+        },
+        {
+          "code": "85019A",
+          "title_en": "ROMANTIC IMAGES NOTEBOOK SET",
+          "title_zh": "ROMANTIC IMAGES 筆記本組",
+          "grade": 0
+        },
+        {
+          "code": "85019C",
+          "title_en": "CURIOUS  IMAGES NOTEBOOK SET",
+          "title_zh": "CURIOUS IMAGES 筆記本組",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "85099B",
+          "title_en": "JUMBO BAG RED RETROSPOT",
+          "title_zh": "超大購物袋紅色復古圓點",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q134",
+      "q": "22423",
+      "lang": "en",
+      "type": "code",
+      "n_grade2": 1,
+      "n_grade1": 0,
+      "hybrid_ndcg": 1.0,
+      "bm25_ndcg": 1.0,
+      "hybrid_top3": [
+        {
+          "code": "22423",
+          "title_en": "REGENCY CAKESTAND 3 TIER",
+          "title_zh": "REGENCY 蛋糕架 3 層",
+          "grade": 2
+        },
+        {
+          "code": "22523",
+          "title_en": "CHILDS GARDEN FORK PINK",
+          "title_zh": "兒童花園叉子粉紅色",
+          "grade": 0
+        },
+        {
+          "code": "22023",
+          "title_en": "EMPIRE BIRTHDAY CARD",
+          "title_zh": "EMPIRE 生日卡",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "22423",
+          "title_en": "REGENCY CAKESTAND 3 TIER",
+          "title_zh": "REGENCY 蛋糕架 3 層",
+          "grade": 2
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    },
+    {
+      "qid": "q136",
+      "q": "充電寶",
+      "lang": "zh",
+      "type": "null",
+      "n_grade2": 0,
+      "n_grade1": 0,
+      "hybrid_ndcg": null,
+      "bm25_ndcg": null,
+      "hybrid_top3": [
+        {
+          "code": "82095",
+          "title_en": "HEART BUTTONS JEWELLERY BOX",
+          "title_zh": "愛心 BUTTONS 珠寶盒",
+          "grade": 0
+        },
+        {
+          "code": "84482",
+          "title_en": "BUTTONS DESIGN JEWELLERY BOX",
+          "title_zh": "BUTTONS 設計珠寶盒",
+          "grade": 0
+        },
+        {
+          "code": "70007",
+          "title_en": "HI TEC ALPINE HAND WARMER",
+          "title_zh": "HI TEC ALPINE 暖手寶",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q137",
+      "q": "藍牙耳機",
+      "lang": "zh",
+      "type": "null",
+      "n_grade2": 0,
+      "n_grade1": 0,
+      "hybrid_ndcg": null,
+      "bm25_ndcg": null,
+      "hybrid_top3": [
+        {
+          "code": "85136B",
+          "title_en": "BLUE SHARK HELICOPTER",
+          "title_zh": "藍色 SHARK 直升機",
+          "grade": 0
+        },
+        {
+          "code": "85135B",
+          "title_en": "BLUE DRAGONFLY HELICOPTER",
+          "title_zh": "藍色 DRAGONFLY 直升機",
+          "grade": 0
+        },
+        {
+          "code": "20986",
+          "title_en": "BLUE CALCULATOR RULER",
+          "title_zh": "藍色計算機尺",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q139",
+      "q": "電競椅",
+      "lang": "zh",
+      "type": "null",
+      "n_grade2": 0,
+      "n_grade1": 0,
+      "hybrid_ndcg": null,
+      "bm25_ndcg": null,
+      "hybrid_top3": [
+        {
+          "code": "22929",
+          "title_en": "SCHOOL DESK AND CHAIR",
+          "title_zh": "學校 DESK 椅子",
+          "grade": 0
+        },
+        {
+          "code": "84292B",
+          "title_en": "BLUE COL METAL FOLDING CHAIR",
+          "title_zh": "藍色 COL 金屬摺疊椅子",
+          "grade": 0
+        },
+        {
+          "code": "84963B",
+          "title_en": "BLUE PAINTED KASHMIRI CHAIR",
+          "title_zh": "藍色彩繪 KASHMIRI 椅子",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q140",
+      "q": "noise cancelling headphones",
+      "lang": "en",
+      "type": "null",
+      "n_grade2": 0,
+      "n_grade1": 0,
+      "hybrid_ndcg": null,
+      "bm25_ndcg": null,
+      "hybrid_top3": [
+        {
+          "code": "20782",
+          "title_en": "CAMOUFLAGE EAR MUFF HEADPHONES",
+          "title_zh": "CAMOUFLAGE EAR MUFF HEADPHONES",
+          "grade": 0
+        },
+        {
+          "code": "20783",
+          "title_en": "HEART EAR MUFF HEADPHONES",
+          "title_zh": "愛心 EAR MUFF HEADPHONES",
+          "grade": 0
+        },
+        {
+          "code": "20781",
+          "title_en": "GOLD EAR MUFF HEADPHONES",
+          "title_zh": "金色 EAR MUFF HEADPHONES",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [],
+      "hybrid_zero": false,
+      "bm25_zero": true
+    },
+    {
+      "qid": "q142",
+      "q": "掃地機器人",
+      "lang": "zh",
+      "type": "null",
+      "n_grade2": 0,
+      "n_grade1": 0,
+      "hybrid_ndcg": null,
+      "bm25_ndcg": null,
+      "hybrid_top3": [
+        {
+          "code": "10002R",
+          "title_en": "ROBOT PENCIL SHARPNER",
+          "title_zh": "機器人鉛筆 SHARPNER",
+          "grade": 0
+        },
+        {
+          "code": "20704",
+          "title_en": "MR ROBOT SOFT TOY",
+          "title_zh": "MR 機器人柔軟玩具",
+          "grade": 0
+        },
+        {
+          "code": "22037",
+          "title_en": "ROBOT BIRTHDAY CARD",
+          "title_zh": "機器人生日卡",
+          "grade": 0
+        }
+      ],
+      "bm25_top3": [
+        {
+          "code": "10002R",
+          "title_en": "ROBOT PENCIL SHARPNER",
+          "title_zh": "機器人鉛筆 SHARPNER",
+          "grade": 0
+        },
+        {
+          "code": "22037",
+          "title_en": "ROBOT BIRTHDAY CARD",
+          "title_zh": "機器人生日卡",
+          "grade": 0
+        },
+        {
+          "code": "20704",
+          "title_en": "MR ROBOT SOFT TOY",
+          "title_zh": "MR 機器人柔軟玩具",
+          "grade": 0
+        }
+      ],
+      "hybrid_zero": false,
+      "bm25_zero": false
+    }
+  ]
+}

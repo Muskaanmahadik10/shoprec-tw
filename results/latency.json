@@ -1,0 +1,30 @@
+{
+  "hardware": "11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.00GHz, 4 logical CPUs; Locust and the API on the same machine",
+  "users": 5,
+  "seconds": 60,
+  "uvicorn_workers": 1,
+  "budget_ms": {
+    "/recommend": 150.0,
+    "/search": 250.0
+  },
+  "endpoints": {
+    "/recommend": {
+      "requests": 695,
+      "failures": 0,
+      "p50_ms": 37.0,
+      "p95_ms": 77.0,
+      "p99_ms": 120.0,
+      "rps": 12.1,
+      "within_budget": true
+    },
+    "/search": {
+      "requests": 681,
+      "failures": 0,
+      "p50_ms": 69.0,
+      "p95_ms": 320.0,
+      "p99_ms": 970.0,
+      "rps": 11.8,
+      "within_budget": false
+    }
+  }
+}
