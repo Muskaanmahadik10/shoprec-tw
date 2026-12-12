@@ -11,19 +11,33 @@ from collections.abc import Sequence
 import numpy as np
 
 
+def top_unique(ranked: Sequence, k: int) -> list:
+    """The first k distinct ids, in order. A ranked list that repeats an id would otherwise count the same relevant
+    item twice and push nDCG or AP above 1; the systems here never repeat ids, so this changes no reported number."""
+    out: list = []
+    seen: set = set()
+    for r in ranked:
+        if r not in seen:
+            seen.add(r)
+            out.append(r)
+            if len(out) == k:
+                break
+    return out
+
+
 # ---- recommendation (binary relevance) -------------------------------------------------------------------------
 def recall_at_k(recs: Sequence, relevant: set, k: int) -> float:
     if not relevant:
         return float("nan")
-    return len(set(recs[:k]) & relevant) / len(relevant)
+    return len(set(top_unique(recs, k)) & relevant) / len(relevant)
 
 
 def hit_at_k(recs: Sequence, relevant: set, k: int) -> float:
-    return float(bool(set(recs[:k]) & relevant))
+    return float(bool(set(top_unique(recs, k)) & relevant))
 
 
 def ndcg_at_k(recs: Sequence, relevant: set, k: int) -> float:
-    gains = [1.0 / np.log2(i + 2) for i, r in enumerate(recs[:k]) if r in relevant]
+    gains = [1.0 / np.log2(i + 2) for i, r in enumerate(top_unique(recs, k)) if r in relevant]
     ideal = sum(1.0 / np.log2(i + 2) for i in range(min(len(relevant), k)))
     return float(sum(gains) / ideal) if ideal > 0 else float("nan")
 
@@ -33,7 +47,7 @@ def ap_at_k(recs: Sequence, relevant: set, k: int) -> float:
     if not relevant:
         return float("nan")
     hits, s = 0, 0.0
-    for i, r in enumerate(recs[:k]):
+    for i, r in enumerate(top_unique(recs, k)):
         if r in relevant:
             hits += 1
             s += hits / (i + 1)
@@ -42,14 +56,14 @@ def ap_at_k(recs: Sequence, relevant: set, k: int) -> float:
 
 # ---- search (graded relevance 0/1/2) --------------------------------------------------------------------------
 def graded_ndcg(ranked: Sequence, grades: dict, k: int) -> float:
-    dcg = sum((2 ** grades.get(r, 0) - 1) / np.log2(i + 2) for i, r in enumerate(ranked[:k]))
+    dcg = sum((2 ** grades.get(r, 0) - 1) / np.log2(i + 2) for i, r in enumerate(top_unique(ranked, k)))
     ideal_g = sorted(grades.values(), reverse=True)[:k]
     idcg = sum((2**g - 1) / np.log2(i + 2) for i, g in enumerate(ideal_g))
     return float(dcg / idcg) if idcg > 0 else float("nan")
 
 
 def mrr(ranked: Sequence, grades: dict, k: int, min_grade: int = 2) -> float:
-    for i, r in enumerate(ranked[:k]):
+    for i, r in enumerate(top_unique(ranked, k)):
         if grades.get(r, 0) >= min_grade:
             return 1.0 / (i + 1)
     return 0.0

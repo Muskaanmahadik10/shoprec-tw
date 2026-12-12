@@ -38,6 +38,9 @@ DESIGN: dict[str, Any] = {
 }
 
 
+N_VALIDATE = 100_000  # validation draws per scenario, on seeds not used to choose the sample size
+
+
 def n_per_arm(p0: float, rel_mde: float, alpha: float = 0.05, power: float = 0.8) -> int:
     p1 = p0 * (1 + rel_mde)
     za, zb = norm.ppf(1 - alpha / 2), norm.ppf(power)
@@ -70,11 +73,13 @@ def simulate(p0: float, p1: float, n_max: int, looks: int, c: float, n_sim: int,
     crossed = np.abs(z) >= bound
     any_cross = crossed.any(axis=1)
     first = np.where(any_cross, crossed.argmax(axis=1), looks - 1)
+    # A positive efficacy crossing. Guardrails are not simulated, so this is the ship rate only if every guardrail
+    # passes; it is reported under that name, not as a ship-decision rate.
     win = any_cross & (z[np.arange(n_sim), first] > 0)
     naive = (np.abs(z) >= norm.ppf(0.975)).any(axis=1)  # peeking at every look with the fixed-horizon threshold
     return {
         "reject_rate_sequential": float(any_cross.mean()),
-        "ship_rate_sequential": float(win.mean()),
+        "positive_crossing_rate": float(win.mean()),
         "reject_rate_naive_peeking": float(naive.mean()),
         "expected_sessions_per_arm": float(n[first].mean()),
         "stopped_early_share": float((any_cross & (first < looks - 1)).mean()),
@@ -88,22 +93,26 @@ def run() -> dict:
     looks = d["looks"]
     c = obf_constant(looks, d["alpha"])
     # Group-sequential designs need a slightly larger maximum sample for the same power (inflation factor ~1.02 for
-    # OBF with 4 looks); find it by simulation rather than quoting a table.
+    # OBF with 4 looks); find it by simulation rather than quoting a table. These search draws (seed 3) are used only
+    # to choose n_max; the rates reported below come from separate seeds, so the reported power is not the same draws
+    # that picked the sample size.
     n_max = n_fixed
     for infl in np.arange(1.00, 1.10, 0.01):
         n_try = int(ceil(n_fixed * infl / looks) * looks)
-        if simulate(p0, p0 * (1 + mde), n_try, looks, c, 20000, seed=3)["ship_rate_sequential"] >= d["power"]:
+        if simulate(p0, p0 * (1 + mde), n_try, looks, c, 20000, seed=3)["positive_crossing_rate"] >= d["power"]:
             n_max = n_try
             break
     sims = {
-        "A/A (no true difference)": simulate(p0, p0, n_max, looks, c, 20000, seed=2),
-        "A/B at the MDE (+5 % relative)": simulate(p0, p0 * (1 + mde), n_max, looks, c, 20000, seed=3),
-        "A/B at half the MDE (+2.5 %)": simulate(p0, p0 * (1 + mde / 2), n_max, looks, c, 20000, seed=4),
-        "A/B harmful (-5 %)": simulate(p0, p0 * (1 - mde), n_max, looks, c, 20000, seed=5),
+        "A/A (no true difference)": simulate(p0, p0, n_max, looks, c, N_VALIDATE, seed=102),
+        "A/B at the MDE (+5 % relative)": simulate(p0, p0 * (1 + mde), n_max, looks, c, N_VALIDATE, seed=103),
+        "A/B at half the MDE (+2.5 %)": simulate(p0, p0 * (1 + mde / 2), n_max, looks, c, N_VALIDATE, seed=104),
+        "A/B harmful (-5 %)": simulate(p0, p0 * (1 - mde), n_max, looks, c, N_VALIDATE, seed=105),
     }
     table = {f"{p:.0%}": {f"{m:.0%}": n_per_arm(p, m) for m in (0.02, 0.05, 0.10)} for p in (0.01, 0.03, 0.05)}
     return {
         "note": "Simulation of the experiment design only. No users were exposed; nothing here is a measured conversion lift.",
+        "guardrails_simulated": False,
+        "n_sim_validation": N_VALIDATE,
         "design": d,
         "n_per_arm_fixed_horizon": n_fixed,
         "n_per_arm_max_sequential": n_max,

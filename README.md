@@ -7,8 +7,9 @@ A portfolio project. It builds two features for an online shop on public data:
 2. **Product search** that handles Traditional Chinese, English and mixed queries: BM25 fused with multilingual-e5
    embeddings.
 
-Every number below is produced by `make reproduce`, comes with a 95 % bootstrap confidence interval, and is compared
-with a simple baseline. Evaluation runs **forward in time** only. The ship criteria were written down in
+Every number below is produced by `make reproduce`. Model-quality numbers come with a 95 % bootstrap confidence
+interval and a simple baseline; latency, the decay table and the A/B simulation have no intervals. Evaluation runs
+**forward in time** only (the backtest's hyper-parameters are an exception, see below). The ship criteria were written down in
 [docs/PROBLEM.md](docs/PROBLEM.md) before the full experiment was run.
 
 > **What this is not.** There are no real users, no live traffic and no deployment. The interaction data is a real
@@ -20,7 +21,7 @@ with a simple baseline. Evaluation runs **forward in time** only. The ship crite
 > **Key findings** (generated from `results/*.json`; 95 % bootstrap CIs; portfolio project on public data, no real users)
 >
 > - **Recommendations:** the two-stage ranker's Recall@20 on new-to-customer products is 0.1254 [0.1153, 0.1347] against 0.0788 [0.0713, 0.0866] for the popularity list, a relative lift of +59 % [+46, +73], over 1,344 customers in the held-out 30 days after 2011-11-10 (5 seeds). Ship decision: **ship**.
-> - **Bilingual search:** hybrid BM25 + multilingual-e5 nDCG@10 is 0.823 [0.764, 0.876] against 0.733 [0.666, 0.798] for BM25 alone (+0.090 [+0.052, +0.131], p < 0.001, 95 test queries). Ship decision: **not yet** (fails S4): quality passes, but under 5 concurrent users on this 2-core laptop the p95 exceeds the budget (queueing; see Latency).
+> - **Bilingual search:** hybrid BM25 + multilingual-e5 nDCG@10 is 0.823 [0.764, 0.876] against 0.733 [0.666, 0.798] for BM25 alone (+0.090 [+0.052, +0.131], bootstrap p ≤ 0.001, 90 in-catalog test queries; +0.057 [+0.029, +0.088] on the 62 whose relevant products do not exactly match a dev query's). Ship decision: **not yet** (fails S4): quality passes, but under 5 concurrent users on this 2-core laptop the p95 exceeds the budget (see Latency).
 > - **Honest gaps:** the hybrid still returns results for out-of-catalog queries (correctly empty for 0 % of them), and the zh-TW titles are glossary-generated, not real Taiwanese listings.
 <!-- END:KEYFINDING -->
 
@@ -63,7 +64,8 @@ test caught a real float32 drift, now fixed.
 ## Data
 
 UCI Online Retail II: 2 years of order lines from a UK online gift and homeware shop.
-- Licence: CC BY 4.0. The SHA-256 of the download is checked on every run.
+- Licence: CC BY 4.0. The SHA-256 of the ZIP is checked whenever the raw file is downloaded and parsed. A run that
+  finds the processed parquet files reuses them without re-hashing the raw file.
 - Cleaning rules and the leakage audit (which features were rejected, and why) are in
   [docs/DATASET_CARD.md](docs/DATASET_CARD.md).
 
@@ -86,8 +88,9 @@ UCI Online Retail II: 2 years of order lines from a UK online gift and homeware 
 ## 1. Recommendations: test fold (cutoff 10 Nov 2011, next 30 days), baseline ladder, 5 seeds
 
 The task is to rank products the customer has **never bought**, so the ones they buy next come first. The metric is
-Recall@20, averaged over customers. Hyper-parameters were tuned on the 29 Sep 2011 validation cutoff, and the test
-fold was scored once.
+Recall@20, averaged over customers. Hyper-parameters were tuned on the 29 Sep 2011 validation cutoff; no setting
+was chosen on the test fold. The experiment was re-run after bug fixes (docs/ERROR_ANALYSIS.md, section 6), with the
+same settings.
 
 <!-- BEGIN:LADDER -->
 | Model (ladder rung) | Recall@20 [95 % CI] | seed std | nDCG@20 [95 % CI] | MAP@20 | HitRate@20 | Coverage | Pop. percentile |
@@ -104,12 +107,12 @@ Customers scored: 1,344. Candidate recall of the retrieval stage (160 candidates
 <!-- BEGIN:RECS_COMPARE -->
 | Paired comparison (same customers) | Δ Recall@20 [95 % CI] | p | Δ nDCG@20 [95 % CI] | p |
 |---|---|---|---|---|
-| two_stage vs popularity | +0.0465 [+0.0378, +0.0541] | < 0.001 | +0.0548 [+0.0475, +0.0614] | < 0.001 |
-| two_stage vs als | +0.0509 [+0.0422, +0.0595] | < 0.001 | +0.0617 [+0.0535, +0.0701] | < 0.001 |
-| two_stage vs ease | +0.0469 [+0.0384, +0.0555] | < 0.001 | +0.0597 [+0.0516, +0.0678] | < 0.001 |
+| two_stage vs popularity | +0.0465 [+0.0378, +0.0541] | ≤ 0.001 | +0.0548 [+0.0475, +0.0614] | ≤ 0.001 |
+| two_stage vs als | +0.0509 [+0.0422, +0.0595] | ≤ 0.001 | +0.0617 [+0.0535, +0.0701] | ≤ 0.001 |
+| two_stage vs ease | +0.0469 [+0.0384, +0.0555] | ≤ 0.001 | +0.0597 [+0.0516, +0.0678] | ≤ 0.001 |
 | ease vs als | +0.0040 [-0.0004, +0.0080] | 0.078 | +0.0020 [-0.0018, +0.0053] | 0.308 |
-| als vs item_knn | +0.0081 [+0.0031, +0.0131] | 0.004 | +0.0121 [+0.0080, +0.0167] | < 0.001 |
-| item_knn vs popularity | -0.0124 [-0.0222, -0.0029] | 0.008 | -0.0189 [-0.0270, -0.0119] | < 0.001 |
+| als vs item_knn | +0.0081 [+0.0031, +0.0131] | 0.004 | +0.0121 [+0.0080, +0.0167] | ≤ 0.001 |
+| item_knn vs popularity | -0.0124 [-0.0222, -0.0029] | 0.008 | -0.0189 [-0.0270, -0.0119] | ≤ 0.001 |
 | ease vs popularity | -0.0004 [-0.0105, +0.0092] | 0.920 | -0.0049 [-0.0132, +0.0029] | 0.218 |
 
 Relative lift over the popularity list (Swiggy-style), paired bootstrap 95 % CI:
@@ -143,14 +146,19 @@ Relative lift over the popularity list (Swiggy-style), paired bootstrap 95 % CI:
 | without feature group: als | 0.1227 | -0.0039 [-0.0084, +0.0001] | 0.054 |
 | without feature group: ease | 0.1223 | -0.0043 [-0.0092, +0.0001] | 0.058 |
 | without feature group: knn | 0.1248 | -0.0018 [-0.0046, +0.0014] | 0.240 |
-| without feature group: popularity_trend | 0.1119 | -0.0147 [-0.0201, -0.0088] | < 0.001 |
+| without feature group: popularity_trend | 0.1119 | -0.0147 [-0.0201, -0.0088] | ≤ 0.001 |
 | without feature group: item_meta | 0.1244 | -0.0022 [-0.0062, +0.0019] | 0.356 |
 | without feature group: user | 0.1207 | -0.0059 [-0.0099, -0.0022] | 0.002 |
-| retrieval: ALS candidates only | 0.1035 | -0.0230 [-0.0292, -0.0165] | < 0.001 |
+| retrieval: ALS candidates only | 0.1035 | -0.0230 [-0.0292, -0.0165] | ≤ 0.001 |
 | retrieval: no ALS candidates | 0.1244 | -0.0022 [-0.0042, -0.0005] | 0.012 |
 <!-- END:REC_ABLATIONS -->
 
-### Backtest through time (each month scored by a model trained only on earlier months)
+### Backtest through time (retrospective check with a fixed recipe)
+
+Each month's models are trained only on rows before that month's cutoff. The **hyper-parameters**, however, are the
+ones tuned on the 29 Sep 2011 validation window, which comes after the first five cutoffs and *is* the last one. So
+this table is a retrospective diagnostic of one recipe across months, not a strictly forward-in-time result; the
+held-out test month above is the clean number.
 
 <!-- BEGIN:BACKTEST -->
 | Cutoff (next 28 days scored) | Customers | Popularity | EASE | ALS | Two-stage | Two-stage lift vs popularity [95 % CI] |
@@ -193,7 +201,7 @@ What the table shows:
 - Use PSI on the popularity features (not on item age) as an early warning, and check the next backtest before
   acting on it.
 
-## 2. Bilingual search (143 hand-written queries, rule-based graded labels)
+## 2. Bilingual search (143 hand-written queries: 48 dev, 95 test; rule-based graded labels)
 
 Labels:
 - **2** = the product asked for.
@@ -209,13 +217,22 @@ set and its limits are described in [docs/DATASET_CARD.md](docs/DATASET_CARD.md#
 | dense | 0.744 [0.690, 0.796] | 0.901 [0.844, 0.951] | 0.0 % | 0.0 % | 0 % |
 | hybrid | 0.823 [0.764, 0.876] | 0.908 [0.851, 0.956] | 0.0 % | 1.1 % | 0 % |
 
-Test queries: 95 (zh 58, en 30, mixed 7); dev queries for tuning: 48. Tuned on dev: fusion = convex, alpha (BM25 weight) = 0.6, dense floor tau = 0.76. Encoder: `intfloat/multilingual-e5-small` on CPU.
+Test queries: 95 (zh 58, en 30, mixed 7), of which 90 in-catalog queries are scored for nDCG and the rest are out-of-catalog; dev queries for tuning: 48. Tuned on dev: fusion = convex, alpha (BM25 weight) = 0.6, dense floor tau = 0.76. Encoder: `intfloat/multilingual-e5-small` on CPU.
 
 | Paired comparison | Δ nDCG@10 [95 % CI] | bootstrap p | permutation p |
 |---|---|---|---|
-| hybrid vs bm25 | +0.090 [+0.052, +0.131] | < 0.001 | < 0.001 |
-| hybrid vs dense | +0.079 [+0.034, +0.126] | < 0.001 | < 0.001 |
+| hybrid vs bm25 | +0.090 [+0.052, +0.131] | ≤ 0.001 | < 0.001 |
+| hybrid vs dense | +0.079 [+0.034, +0.126] | ≤ 0.001 | < 0.001 |
 | dense vs bm25 | +0.011 [-0.045, +0.066] | 0.710 | 0.715 |
+
+**Sensitivity: dev/test overlap.** The query split is every third query, so some dev and test queries ask for the same products (for example several hot-water-bottle queries). Tuning picked only fusion, alpha and tau on dev, but to bound any benefit from that overlap, the hybrid-vs-BM25 gain is recomputed on test queries that do not overlap with dev:
+
+| Test subset | n | Hybrid nDCG@10 | BM25 nDCG@10 | Δ [95 % CI] |
+|---|---|---|---|---|
+| All in-catalog test queries | 90 | 0.823 | 0.733 | +0.090 [+0.052, +0.131] |
+| Relevant set exactly equals a dev query's | 28 | 0.791 | 0.628 | +0.163 [+0.067, +0.280] |
+| No exact match with any dev query | 62 | 0.838 | 0.781 | +0.057 [+0.029, +0.088] |
+| Shares no grade-2 product with any dev query | 28 | 0.871 | 0.826 | +0.045 [+0.018, +0.077] |
 <!-- END:SEARCH -->
 
 ### By language
@@ -252,10 +269,15 @@ Per-type n is small (2-24 queries): read these as directions, not estimates.
 | Hybrid with one component removed | nDCG@10 | Δ vs full [95 % CI] | p | Most affected query types (Δ) |
 |---|---|---|---|---|
 | no_normalisation (lower-case only) | 0.806 | -0.017 [-0.045, +0.004] | 0.130 | fullwidth -0.30, simplified -0.07 |
-| zh_title_only (no English title in index) | 0.597 | -0.226 [-0.303, -0.150] | < 0.001 | typo -0.44, attribute -0.36 |
-| en_title_only (no zh-TW title in index) | 0.388 | -0.435 [-0.527, -0.344] | < 0.001 | variant -0.61, simplified -0.52 |
+| zh_title_only (no English title in index) | 0.597 | -0.226 [-0.303, -0.150] | ≤ 0.001 | typo -0.44, attribute -0.36 |
+| en_title_only (no zh-TW title in index) | 0.388 | -0.435 [-0.527, -0.344] | ≤ 0.001 | variant -0.61, simplified -0.52 |
 | rrf_instead_of_convex | 0.814 | -0.010 [-0.026, +0.007] | 0.296 | attribute -0.05, typo -0.04 |
 <!-- END:SEARCH_ABLATIONS -->
+
+The test queries were scored twice: once with the first normaliser (archived in
+`results/archive/search_v1_s2t_normalisation.json`: hybrid 0.820, BM25 0.732) and again after a unit test exposed a bug
+in it. No tuning used test queries, but the test set is no longer untouched, so a fresh, independently written holdout
+would be needed for a stronger claim.
 
 Real misses, including "right product family, wrong model" and how out-of-catalog queries such as 充電寶 behave,
 are in [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md).
@@ -272,7 +294,7 @@ are in [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md).
 
 Locust, 5 concurrent users for 60 s, 1 uvicorn worker. Hardware: 11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.00GHz, 4 logical CPUs; Locust and the API on the same machine.
 
-Same code, one request at a time in-process (no queueing): search p50 23.8 / p95 40.3 ms, of which the e5 query encoding is p50 23.9 ms and BM25 0.5 ms; recommend p50 18.9 / p95 49.1 ms. The gap to the load-test p95 is queueing: one worker, the query encoder and Locust itself share 2 physical cores.
+Same code, one request at a time in-process (no queueing): search p50 23.8 / p95 40.3 ms, of which the e5 query encoding is p50 23.9 ms and BM25 0.5 ms; recommend p50 18.9 / p95 49.1 ms. These are separate timings, not a breakdown of the load-test requests. The gap to the load-test p95 is not explained by measurement here; the working hypothesis is queueing (one worker, the query encoder and Locust itself share 2 physical cores), which per-request timestamps would have to confirm.
 <!-- END:LATENCY -->
 
 ### A/B test design: how the experiment would be sized and stopped
@@ -283,12 +305,12 @@ Same code, one request at a time in-process (no queueing): search p50 23.8 / p95
 - Fixed-horizon size for 3 % baseline conversion and a +5 % relative MDE (α 0.05, power 0.8): **207,938 sessions per arm**. With 4 O'Brien-Fleming looks the maximum is 216,256 per arm. The z boundaries are 4.05, 2.86, 2.34, 2.02.
 - Stopping rule: Look after every 54,064 sessions per arm. Stop and ship if z >= boundary at that look and every guardrail passes; stop and roll back if z <= -boundary or any guardrail fails; otherwise continue. At the last look, no crossing = no launch.
 
-| Simulated truth (20,000 runs each) | Reject H0 (sequential) | Ship | Reject H0 if peeking at 1.96 every look | Mean sessions per arm | Stopped early |
+| Simulated truth (100,000 runs each) | Reject H0 (sequential) | Positive crossing (= ship only if guardrails pass; not simulated) | Reject H0 if peeking at 1.96 every look | Mean sessions per arm | Stopped early |
 |---|---|---|---|---|---|
-| A/A (no true difference) | 5.0 % | 2.6 % | 12.7 % | 214,923 | 2.1 % |
-| A/B at the MDE (+5 % relative) | 80.0 % | 80.0 % | 85.2 % | 175,300 | 55.2 % |
-| A/B at half the MDE (+2.5 %) | 29.5 % | 29.4 % | 39.7 % | 207,054 | 13.8 % |
-| A/B harmful (-5 %) | 82.1 % | 0.0 % | 86.7 % | 173,229 | 58.1 % |
+| A/A (no true difference) | 5.1 % | 2.6 % | 12.8 % | 214,914 | 2.1 % |
+| A/B at the MDE (+5 % relative) | 80.7 % | 80.7 % | 85.6 % | 174,863 | 56.1 % |
+| A/B at half the MDE (+2.5 %) | 29.1 % | 29.1 % | 39.3 % | 206,846 | 14.1 % |
+| A/B harmful (-5 %) | 82.7 % | 0.0 % | 87.0 % | 172,695 | 58.7 % |
 
 Sessions per arm by baseline conversion (rows) and relative MDE (columns):
 
@@ -309,7 +331,7 @@ make install        # Python 3.12, CPU-only torch
 make reproduce      # ~40 min on a 2-core laptop: data -> search eval -> recsys experiment -> A/B sim -> load test -> tables
 make check          # fails if any README / docs table differs from results/*.json (CI runs this)
 make test           # data contract, leakage, CheckList behavioural, parity, API tests
-make docker         # serving image: refits the evaluated model, verifies it, serves /recommend and /search
+make docker         # serving image: refits the seed-0 model, checks its test Recall@20 is inside the reported CI, serves the API
 ```
 
 ```bash
@@ -319,7 +341,8 @@ curl -G localhost:8000/search --data-urlencode 'q=粉紅色鬧鐘'
 
 CI runs on every push:
 - ruff, mypy, pytest with coverage, and the README/results consistency check.
-- A real-data smoke run of every experiment step.
+- A real-data smoke run: data checks, search labels and BM25 (not the embedding model), a reduced recommender
+  experiment and the A/B simulation. The load test and the full search evaluation are not in CI.
 - A Docker build with an endpoint smoke test.
 
 A larger encoder (e5-large, bge-m3) can be evaluated on a Colab GPU with

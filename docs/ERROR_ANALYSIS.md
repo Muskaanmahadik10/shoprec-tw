@@ -96,7 +96,8 @@ What the slices say (hand-written; numbers from the generated table above and `r
 4. **Seasonality.** The test month (10 Nov to 9 Dec 2011) is the Christmas peak. There, ALS (0.0745) and EASE
    (0.0785) do not beat popularity (0.0788), although they did in some backtest months. The two-stage lift over
    popularity ranges from +58 % to +109 % across the six backtest months, so one month's number should not be
-   quoted alone.
+   quoted alone. The backtest uses hyper-parameters tuned on the last backtest month (29 Sep), so it is a
+   retrospective check of one recipe, and its lifts are, if anything, optimistic for the earlier months.
 5. **The ceiling is retrieval, not ranking.** The 160 candidates per customer contain only 31 % of the products
    bought next month, and 1.7 % of label pairs are products launched after the cutoff, which no model can
    recommend. A better ranker cannot pass 0.31.

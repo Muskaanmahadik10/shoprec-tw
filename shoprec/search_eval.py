@@ -55,6 +55,30 @@ def label(queries: pd.DataFrame, docs: pd.DataFrame) -> dict[str, dict[int, int]
     return qrels
 
 
+def check_labels(queries: pd.DataFrame, qrels: dict[str, dict[int, int]]) -> None:
+    """Every in-catalog query must have at least one grade-2 product; otherwise its nDCG is NaN and silently dropped."""
+    empty = [r["qid"] for r in records(queries) if r["type"] != "null" and not any(v == 2 for v in qrels[r["qid"]].values())]
+    if empty:
+        raise ValueError(f"queries without any grade-2 product (fix the rule): {empty}")
+
+
+def overlap_sensitivity(queries: pd.DataFrame, qrels: dict[str, dict[int, int]], hybrid: pd.DataFrame, bm25: pd.DataFrame) -> dict:
+    """Hybrid-vs-BM25 gain on test subsets that do not overlap with dev queries (exact relevant set, or any grade-2 product)."""
+    dev = [r["qid"] for r in records(queries) if r["split"] == "dev" and r["type"] != "null"]
+    vec = {q: tuple(sorted(g.items())) for q, g in qrels.items()}
+    dev_vecs = {vec[q] for q in dev}
+    dev_g2 = {i for q in dev for i, v in qrels[q].items() if v == 2}
+    test = hybrid[~hybrid["null"]].reset_index(drop=True)
+    base = bm25[~bm25["null"]].reset_index(drop=True)
+    exact = test["qid"].map(lambda q: vec[q] in dev_vecs).to_numpy()
+    shared = test["qid"].map(lambda q: any(v == 2 and i in dev_g2 for i, v in qrels[q].items())).to_numpy()
+    out = {}
+    for name, m in (("all", np.ones(len(test), bool)), ("exact_dev_overlap", exact), ("no_exact_dev_overlap", ~exact), ("no_shared_grade2_with_dev", ~shared)):
+        h, b_ = test.loc[m, "ndcg"].to_numpy(), base.loc[m, "ndcg"].to_numpy()
+        out[name] = {"hybrid": float(h.mean()), "bm25": float(b_.mean()), **paired_bootstrap(h, b_, n=C.BOOTSTRAP)}
+    return out
+
+
 def records(df: pd.DataFrame) -> list[dict[str, Any]]:
     return [{str(k): v for k, v in r.items()} for r in df.to_dict("records")]
 
@@ -145,7 +169,9 @@ def tune(index: SearchIndex, dev: pd.DataFrame, qrels: dict) -> dict:
     g = pd.DataFrame(grid)
     ok = g[g["dev_zero_result"] == 0] if (g["dev_zero_result"] == 0).any() else g
     best = ok.sort_values(["dev_ndcg", "tau", "dev_null_empty"], ascending=[False, False, False]).iloc[0]
-    return {"best": {k: (None if pd.isna(v) else v) for k, v in best.to_dict().items()}, "grid": g.to_dict(orient="records")}
+    # Inapplicable values (alpha under RRF) are NaN in the frame; write them as null so the JSON stays strict.
+    grid_out = [{k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in row.items()} for row in g.to_dict(orient="records")]
+    return {"best": {k: (None if pd.isna(v) else v) for k, v in best.to_dict().items()}, "grid": grid_out}
 
 
 def evaluate(model_name: str = E5_SMALL, encoder: DenseEncoder | None = None) -> dict:
@@ -154,9 +180,7 @@ def evaluate(model_name: str = E5_SMALL, encoder: DenseEncoder | None = None) ->
     queries = load_queries()
     qrels = label(queries, docs)
     write_qrels(qrels, docs)
-    empty = [r["qid"] for r in records(queries) if r["type"] != "null" and not any(v == 2 for v in qrels[r["qid"]].values())]
-    if empty:
-        raise ValueError(f"queries without any grade-2 product (fix the rule): {empty}")
+    check_labels(queries, qrels)
     enc = encoder or DenseEncoder(model_name)
     index = SearchIndex(docs, encoder=enc)
     dev, test = queries[queries["split"] == "dev"], queries[queries["split"] == "test"]
@@ -252,6 +276,7 @@ def evaluate(model_name: str = E5_SMALL, encoder: DenseEncoder | None = None) ->
         "comparisons": comparisons,
         "hybrid_vs_bm25_by_lang": by_lang_cmp,
         "ablations": ablations,
+        "dev_overlap_sensitivity": overlap_sensitivity(queries, qrels, runs["hybrid"], runs["bm25"]),
         "per_query": per_query,
     }
 
@@ -259,7 +284,7 @@ def evaluate(model_name: str = E5_SMALL, encoder: DenseEncoder | None = None) ->
 def main() -> None:
     res = evaluate()
     C.RESULTS.mkdir(exist_ok=True)
-    (C.RESULTS / "search.json").write_text(json.dumps(res, indent=2, ensure_ascii=False, default=float), encoding="utf-8")
+    (C.RESULTS / "search.json").write_text(json.dumps(res, indent=2, ensure_ascii=False, default=float, allow_nan=False), encoding="utf-8")
     s = res["systems"]
     for m in ("bm25", "dense", "hybrid"):
         print(
@@ -275,12 +300,17 @@ def main() -> None:
 
 
 def smoke() -> dict:
-    """CI check without the embedding model: labels build, every in-catalog query has a grade-2 product, BM25 runs."""
+    """CI check without the embedding model: labels build, every in-catalog query has a grade-2 product (the same
+    precondition as the full evaluation), every in-catalog query gets a score, and BM25 quality is plausible.
+    It does not exercise the dense model or the hybrid; the full evaluation does."""
     D.ensure()
     docs = build_catalog_docs(D.load_catalog())
     queries = load_queries()
     qrels = label(queries, docs)
+    check_labels(queries, qrels)
     r = run(SearchIndex(docs), queries, qrels, "bm25")
+    scored = r.loc[~r["null"], "ndcg"]
+    assert scored.notna().all(), "an in-catalog query produced no nDCG"
     out = summarise(r)
     assert out["ndcg"]["mean"] > 0.5, out
     return {"bm25_ndcg_all_queries": out["ndcg"]["mean"], "n": len(queries)}

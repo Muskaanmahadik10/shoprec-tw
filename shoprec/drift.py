@@ -15,7 +15,12 @@ def psi(ref: np.ndarray, cur: np.ndarray, bins: int = 10) -> float:
         return float("nan")
     edges = np.unique(np.quantile(ref, np.linspace(0, 1, bins + 1)))
     if len(edges) < 2:
-        return 0.0
+        # Constant reference: quantile bins collapse. Compare the share at that value with the share elsewhere, so a
+        # complete shift away from the constant still scores high instead of silently returning 0.
+        v = edges[0]
+        r2 = np.clip(np.array([1.0, 0.0]), 1e-4, None)
+        c2 = np.clip(np.array([np.mean(cur == v), np.mean(cur != v)]), 1e-4, None)
+        return float(np.sum((c2 - r2) * np.log(c2 / r2)))
     edges[0], edges[-1] = -np.inf, np.inf
     r = np.histogram(ref, edges)[0] / len(ref)
     c = np.histogram(cur, edges)[0] / len(cur)

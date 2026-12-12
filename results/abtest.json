@@ -1,5 +1,7 @@
 {
   "note": "Simulation of the experiment design only. No users were exposed; nothing here is a measured conversion lift.",
+  "guardrails_simulated": false,
+  "n_sim_validation": 100000,
   "design": {
     "primary_metric": "carousel conversion: share of sessions that buy at least one recommended product",
     "assumed_baseline_conversion": 0.03,
@@ -42,32 +44,32 @@
   },
   "simulations": {
     "A/A (no true difference)": {
-      "reject_rate_sequential": 0.04995,
-      "ship_rate_sequential": 0.0259,
-      "reject_rate_naive_peeking": 0.12715,
-      "expected_sessions_per_arm": 214923.3224,
-      "stopped_early_share": 0.0206
+      "reject_rate_sequential": 0.05068,
+      "positive_crossing_rate": 0.02562,
+      "reject_rate_naive_peeking": 0.12812,
+      "expected_sessions_per_arm": 214913.59088,
+      "stopped_early_share": 0.02076
     },
     "A/B at the MDE (+5 % relative)": {
-      "reject_rate_sequential": 0.8,
-      "ship_rate_sequential": 0.8,
-      "reject_rate_naive_peeking": 0.85245,
-      "expected_sessions_per_arm": 175299.8168,
-      "stopped_early_share": 0.5522
+      "reject_rate_sequential": 0.80702,
+      "positive_crossing_rate": 0.80702,
+      "reject_rate_naive_peeking": 0.85579,
+      "expected_sessions_per_arm": 174862.97968,
+      "stopped_early_share": 0.5609
     },
     "A/B at half the MDE (+2.5 %)": {
-      "reject_rate_sequential": 0.2948,
-      "ship_rate_sequential": 0.29445,
-      "reject_rate_naive_peeking": 0.3971,
-      "expected_sessions_per_arm": 207054.3072,
-      "stopped_early_share": 0.13775
+      "reject_rate_sequential": 0.2911,
+      "positive_crossing_rate": 0.29065,
+      "reject_rate_naive_peeking": 0.39296,
+      "expected_sessions_per_arm": 206846.1608,
+      "stopped_early_share": 0.1412
     },
     "A/B harmful (-5 %)": {
-      "reject_rate_sequential": 0.821,
-      "ship_rate_sequential": 0.0,
-      "reject_rate_naive_peeking": 0.8666,
-      "expected_sessions_per_arm": 173229.1656,
-      "stopped_early_share": 0.5807
+      "reject_rate_sequential": 0.82676,
+      "positive_crossing_rate": 0.0,
+      "reject_rate_naive_peeking": 0.86983,
+      "expected_sessions_per_arm": 172695.01328,
+      "stopped_early_share": 0.58682
     }
   },
   "stopping_rule": "Look after every 54,064 sessions per arm. Stop and ship if z >= boundary at that look and every guardrail passes; stop and roll back if z <= -boundary or any guardrail fails; otherwise continue. At the last look, no crossing = no launch."

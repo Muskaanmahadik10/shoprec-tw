@@ -12,6 +12,8 @@ import re
 import sys
 from pathlib import Path
 
+import numpy as np
+
 from shoprec import config as C
 
 FILES = {"README.md": C.ROOT / "README.md", "ERROR_ANALYSIS.md": C.DOCS / "ERROR_ANALYSIS.md", "MODEL_CARD.md": C.DOCS / "MODEL_CARD.md"}
@@ -34,8 +36,23 @@ def pct(x: float, digits: int = 1) -> str:
     return f"{100 * x:.{digits}f} %"
 
 
-def pval(p: float) -> str:
-    return "< 0.001" if p <= 0.001 else f"{p:.3f}"
+def pval(p: float, floor: float = 0.001) -> str:
+    """Bootstrap p-values are floored at 1 / resamples (0.001 here), so the floor is reported as <= 0.001, not < 0.001.
+    A permutation p below the floor is a real estimate and keeps the strict form."""
+    if p < floor:
+        return "< 0.001"
+    if p <= floor:
+        return "≤ 0.001"
+    return f"{p:.3f}"
+
+
+def latency_pass(e: dict | None, budget: float) -> bool:
+    """Pass only on a real measurement: requests made, none failed, and a finite p95 within the budget. The stored
+    within_budget flag is ignored, so a stale or hand-edited flag cannot turn a miss into a pass."""
+    if not e:
+        return False
+    p95, n, fails = e.get("p95_ms"), e.get("requests", 0), e.get("failures", 0)
+    return bool(isinstance(p95, (int, float)) and np.isfinite(p95) and n > 0 and fails == 0 and p95 <= budget)
 
 
 def diff(d: dict, digits: int = 3) -> str:
@@ -94,7 +111,7 @@ def ship(rec: dict, srch: dict, lat: dict | None) -> list[dict]:
                 "id": rid,
                 "what": f"`{ep}` p95 <= {budget:.0f} ms (5 users, 1 worker, this laptop)",
                 "value": f"p95 {e['p95_ms']:.0f} ms" if e else "not measured",
-                "pass": bool(e and e["within_budget"]),
+                "pass": latency_pass(e, float(budget)),
             }
         )
     return rows
@@ -121,6 +138,7 @@ def blocks() -> dict[str, dict[str, str]]:
 
     lp = rec["lift_vs_popularity"]["two_stage"]["recall"]
     hb = srch["comparisons"]["hybrid_vs_bm25"]
+    sens = srch.get("dev_overlap_sensitivity")
     key = [
         "> **Key findings** (generated from `results/*.json`; 95 % bootstrap CIs; portfolio project on public data, no real users)",
         ">",
@@ -128,12 +146,15 @@ def blocks() -> dict[str, dict[str, str]]:
         f"against {ci(L['popularity']['recall'], digits=4)} for the popularity list, a relative lift of {lift(lp)}, over {rec['n_users']:,} customers in the held-out "
         f"30 days after {rec['cutoff']} ({len(L['two_stage']['recall']['seed_means'])} seeds). Ship decision: {verdict(rec_ok, rec_fail)}.",
         f"> - **Bilingual search:** hybrid BM25 + multilingual-e5 nDCG@10 is {ci(S['hybrid']['ndcg'])} against {ci(S['bm25']['ndcg'])} for BM25 alone "
-        f"({diff(hb)}, p {pval(hb['p'])}, {srch['n_queries']['test']} test queries). Ship decision: {verdict(srch_ok, srch_fail)}"
+        f"({diff(hb)}, bootstrap p {pval(hb['p'])}, {hb['n']} in-catalog test queries"
         + (
-            ": quality passes, but under 5 concurrent users on this 2-core laptop the p95 exceeds the budget (queueing; see Latency)."
-            if srch_fail == ["S4"]
-            else "."
-        ),
+            f"; {sens['no_exact_dev_overlap']['diff']:+.3f} [{sens['no_exact_dev_overlap']['lo']:+.3f}, {sens['no_exact_dev_overlap']['hi']:+.3f}] on the "
+            f"{sens['no_exact_dev_overlap']['n']} whose relevant products do not exactly match a dev query's"
+            if sens
+            else ""
+        )
+        + f"). Ship decision: {verdict(srch_ok, srch_fail)}"
+        + (": quality passes, but under 5 concurrent users on this 2-core laptop the p95 exceeds the budget (see Latency)." if srch_fail == ["S4"] else "."),
         f"> - **Honest gaps:** the hybrid still returns results for out-of-catalog queries (correctly empty for {pct(S['hybrid']['null_correctly_empty'], 0)} of them), "
         f"and the zh-TW titles are glossary-generated, not real Taiwanese listings.",
     ]
@@ -266,13 +287,31 @@ def blocks() -> dict[str, dict[str, str]]:
             ],
             rows,
         )
-        + f"\n\nTest queries: {srch['n_queries']['test']} ({', '.join(f'{k} {v}' for k, v in srch['n_queries']['by_lang_test'].items())}); dev queries for tuning: {srch['n_queries']['dev']}. "
+        + f"\n\nTest queries: {srch['n_queries']['test']} ({', '.join(f'{k} {v}' for k, v in srch['n_queries']['by_lang_test'].items())}), of which "
+        f"{srch['comparisons']['hybrid_vs_bm25']['n']} in-catalog queries are scored for nDCG and the rest are out-of-catalog; dev queries for tuning: {srch['n_queries']['dev']}. "
         f"Tuned on dev: fusion = {t['fusion']}, alpha (BM25 weight) = {t['alpha']}, dense floor tau = {t['tau']}. Encoder: `{srch['encoder']}` on CPU.\n\n"
         + table(
             ["Paired comparison", "Δ nDCG@10 [95 % CI]", "bootstrap p", "permutation p"],
             [[k.replace("_vs_", " vs "), diff(v), pval(v["p"]), pval(v["perm_p"])] for k, v in srch["comparisons"].items()],
         )
     )
+    sens = srch.get("dev_overlap_sensitivity")
+    if sens:
+        labels = {
+            "all": "All in-catalog test queries",
+            "exact_dev_overlap": "Relevant set exactly equals a dev query's",
+            "no_exact_dev_overlap": "No exact match with any dev query",
+            "no_shared_grade2_with_dev": "Shares no grade-2 product with any dev query",
+        }
+        b["README.md"]["SEARCH"] += (
+            "\n\n**Sensitivity: dev/test overlap.** The query split is every third query, so some dev and test queries ask for the "
+            "same products (for example several hot-water-bottle queries). Tuning picked only fusion, alpha and tau on dev, but to bound "
+            "any benefit from that overlap, the hybrid-vs-BM25 gain is recomputed on test queries that do not overlap with dev:\n\n"
+            + table(
+                ["Test subset", "n", "Hybrid nDCG@10", "BM25 nDCG@10", "Δ [95 % CI]"],
+                [[labels[k], str(v["n"]), f3(v["hybrid"]), f3(v["bm25"]), diff(v)] for k, v in sens.items()],
+            )
+        )
 
     rows = []
     for lang in ("zh", "en", "mixed"):
@@ -336,8 +375,9 @@ def blocks() -> dict[str, dict[str, str]]:
             b["README.md"]["LATENCY"] += (
                 f"\n\nSame code, one request at a time in-process (no queueing): search p50 {prof['search_total']['p50_ms']} / p95 {prof['search_total']['p95_ms']} ms, "
                 f"of which the e5 query encoding is p50 {prof['search_encode_query']['p50_ms']} ms and BM25 {prof['search_bm25']['p50_ms']} ms; "
-                f"recommend p50 {prof['recommend_total']['p50_ms']} / p95 {prof['recommend_total']['p95_ms']} ms. The gap to the load-test p95 is queueing: "
-                "one worker, the query encoder and Locust itself share 2 physical cores."
+                f"recommend p50 {prof['recommend_total']['p50_ms']} / p95 {prof['recommend_total']['p95_ms']} ms. These are separate timings, not a "
+                "breakdown of the load-test requests. The gap to the load-test p95 is not explained by measurement here; the working hypothesis is "
+                "queueing (one worker, the query encoder and Locust itself share 2 physical cores), which per-request timestamps would have to confirm."
             )
     else:
         b["README.md"]["LATENCY"] = "Not measured yet: run `python -m shoprec.loadtest`."
@@ -353,9 +393,9 @@ def blocks() -> dict[str, dict[str, str]]:
         f"- Stopping rule: {ab['stopping_rule']}\n\n"
         + table(
             [
-                "Simulated truth (20,000 runs each)",
+                f"Simulated truth ({ab.get('n_sim_validation', 20000):,} runs each)",
                 "Reject H0 (sequential)",
-                "Ship",
+                "Positive crossing (= ship only if guardrails pass; not simulated)",
                 "Reject H0 if peeking at 1.96 every look",
                 "Mean sessions per arm",
                 "Stopped early",
@@ -364,7 +404,7 @@ def blocks() -> dict[str, dict[str, str]]:
                 [
                     k,
                     pct(v["reject_rate_sequential"]),
-                    pct(v["ship_rate_sequential"]),
+                    pct(v.get("positive_crossing_rate", v.get("ship_rate_sequential", float("nan")))),
                     pct(v["reject_rate_naive_peeking"]),
                     f"{v['expected_sessions_per_arm']:,.0f}",
                     pct(v["stopped_early_share"]),

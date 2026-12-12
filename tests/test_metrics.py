@@ -57,3 +57,17 @@ def test_psi():
     x = rng.normal(0, 1, 5000)
     assert psi(x, rng.normal(0, 1, 5000)) < 0.02
     assert psi(x, rng.normal(1.0, 1, 5000)) > 0.2
+
+
+def test_duplicate_ids_are_counted_once():
+    """A ranked list that repeats an id must not score above 1 (unique-first policy)."""
+    assert ndcg_at_k([7, 7], {7}, 2) == pytest.approx(1.0)
+    assert ap_at_k([7, 7], {7}, 2) == pytest.approx(1.0)
+    assert graded_ndcg([7, 7], {7: 2}, 2) == pytest.approx(1.0)
+    assert recall_at_k([7, 7, 8], {7, 8}, 2) == pytest.approx(1.0)  # the 2 distinct ids are 7 and 8
+
+
+def test_psi_constant_reference():
+    """A constant reference used to return 0 even for a complete shift."""
+    assert psi(np.zeros(100), np.zeros(100)) < 1e-6
+    assert psi(np.zeros(100), np.full(100, 5.0)) > 0.2

@@ -8,7 +8,7 @@
 | Licence | **CC BY 4.0**. Redistribution and adaptation are allowed with attribution, which this card provides |
 | Citation | Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D |
 | Downloaded | 10 Dec 2026 by `python -m shoprec.data` |
-| `online_retail_ii.zip` SHA-256 | `572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb` (checked on every run) |
+| `online_retail_ii.zip` SHA-256 | `572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb` (checked when the raw file is downloaded and parsed; cached processed files are reused without re-hashing) |
 | `online_retail_II.xlsx` SHA-256 | `bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980` |
 | Content | Every order line of a UK-based online gift and homeware retailer, 1 Dec 2009 to 9 Dec 2011. Columns: invoice, stock code, description, quantity, timestamp, unit price (GBP), customer id, country |
 
@@ -64,6 +64,7 @@ leaves every feature and score unchanged.
 | Item `first_seen` / age | used, recomputed per cutoff | the catalog's global `first_seen` is **not** used as a feature, because it would reveal future launches |
 | Items first sold on or after the cutoff | **excluded** from candidates | they did not exist yet. Their share of the labels is reported as "unreachable" |
 | Catalog title (most frequent description over the whole data) | used for search only | a product's name is metadata a shop has at launch. It does not encode purchases |
+| Catalog table itself (built from all rows: title, median price, first_seen) | used by the recommender **only as the list of product codes** | `test_catalog_metadata_does_not_reach_features` scrambles every other catalog column, and drops products never sold before the cutoff, and checks features and scores are unchanged. Search titles are not time-aware; that is accepted, since search is evaluated on a fixed catalog |
 | Future popularity, total lifetime sales, customer's final country | **rejected** | not knowable at prediction time |
 | Cancellations / returns after the cutoff | **rejected** | future information |
 | Repeat purchases | out of scope (buy-again surface) | removed from both candidates and labels |
@@ -79,7 +80,7 @@ No real Taiwanese e-commerce catalog with a clear licence was available. The zh-
 `shoprec.text.translate_title`:
 
 - A **rule-based glossary translation** of the English titles.
-- The glossary is `data/translation/glossary_zh_tw.tsv`, about 600 entries.
+- The glossary is `data/translation/glossary_zh_tw.tsv`: 745 rows, 741 distinct source phrases after normalisation.
 - **It was drafted with an AI assistant and has not been reviewed by a native speaker.**
 
 Rules:

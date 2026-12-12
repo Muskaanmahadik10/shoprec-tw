@@ -56,13 +56,17 @@ INVARIANT_PAIRS = [
 @needs_data
 @pytest.mark.parametrize(("a", "b"), INVARIANT_PAIRS)
 def test_invariance_bm25(bm25_index, a, b):
-    assert titles(bm25_index, a, mode="bm25") == titles(bm25_index, b, mode="bm25")
+    ta = titles(bm25_index, a, mode="bm25")
+    assert ta, "empty results would make the invariance check pass vacuously"
+    assert ta == titles(bm25_index, b, mode="bm25")
 
 
 @needs_dense
 @pytest.mark.parametrize(("a", "b"), INVARIANT_PAIRS)
 def test_invariance_hybrid(hybrid, a, b):
-    assert titles(hybrid, a) == titles(hybrid, b)
+    ta = titles(hybrid, a)
+    assert ta, "empty results would make the invariance check pass vacuously"
+    assert ta == titles(hybrid, b)
 
 
 MFT = [
@@ -112,3 +116,16 @@ def test_directional_adding_a_colour_moves_that_colour_up(hybrid):
     pink = titles(hybrid, "pink alarm clock", k=5)
     assert sum("PINK" in t for t in pink) > sum("PINK" in t for t in plain)
     assert "PINK" in pink[0]
+
+
+@needs_data
+def test_label_check_rejects_an_ungradable_query():
+    """A query whose rule matches no product must fail loudly, not become a NaN that the bootstrap drops."""
+    import pandas as pd
+
+    from shoprec.search_eval import check_labels
+
+    q = pd.DataFrame([{"qid": "qx", "type": "exact", "split": "test"}, {"qid": "qn", "type": "null", "split": "test"}])
+    with pytest.raises(ValueError, match="qx"):
+        check_labels(q, {"qx": {}, "qn": {}})
+    check_labels(q.iloc[[1]], {"qn": {}})  # out-of-catalog queries are allowed to have no relevant product

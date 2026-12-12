@@ -30,6 +30,11 @@ Evaluation is **forward in time** only. Models see only invoices before the cuto
 following window. Validation cutoff: 29 Sep 2011. Test cutoff: 10 Nov 2011, scored once at the end. Six monthly
 backtest cutoffs run from May to September 2011.
 
+*Note added 13 Dec 2026, after an external review: no setting was ever chosen on the test month, but the experiment
+was re-run after the bugs in docs/ERROR_ANALYSIS.md section 6 were fixed, and the search test queries were scored
+before and after the normaliser fix. The backtest reuses hyper-parameters tuned on 29 Sep 2011, so it is a
+retrospective check, not a forward-in-time result. The text above is left as originally written.*
+
 ## 3. Cost framing (assumptions are parameters, not facts)
 
 | Error | What it costs | Assumption used for reasoning |

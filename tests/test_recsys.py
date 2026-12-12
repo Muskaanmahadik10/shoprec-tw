@@ -38,6 +38,24 @@ def test_point_in_time_future_rows_change_nothing(synth):
     pd.testing.assert_frame_equal(f1, f2)
 
 
+def test_catalog_metadata_does_not_reach_features(synth):
+    """The catalog is built from all rows (titles, median price, first_seen), so it holds future information. The
+    recommender may use it only as the list of product codes: scrambling every other catalog column, or dropping
+    catalog rows for products never sold before the cutoff, must leave features and scores unchanged."""
+    tx, cat = synth
+    users = sorted(RecState.fit(tx, cat, CUT, P, seed=0).user_index)[:20]
+    base = candidates_and_features(RecState.fit(tx, cat, CUT, P, seed=0), users)
+    scrambled = cat.copy()
+    rng = np.random.default_rng(0)
+    for col in [c for c in cat.columns if c not in ("stock_code", "item_idx")]:
+        scrambled[col] = rng.permutation(scrambled[col].to_numpy())
+    pd.testing.assert_frame_equal(base, candidates_and_features(RecState.fit(tx, scrambled, CUT, P, seed=0), users))
+    sold_before = set(tx.loc[tx["ts"] < CUT, "stock_code"])
+    known_only = cat[cat["stock_code"].isin(sold_before)].reset_index(drop=True)
+    cut = candidates_and_features(RecState.fit(tx[tx["ts"] < CUT], known_only, CUT, P, seed=0), users)
+    pd.testing.assert_frame_equal(base.reset_index(drop=True), cut.reset_index(drop=True))
+
+
 def test_never_recommends_seen_or_future_items(synth, state):
     tx, _ = synth
     users = sorted(state.user_index)
