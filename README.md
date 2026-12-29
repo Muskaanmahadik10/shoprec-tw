@@ -356,7 +356,6 @@ depends on it.
   titles and query labels were made.
 - [docs/ERROR_ANALYSIS.md](docs/ERROR_ANALYSIS.md): worst slices and real failures, each with a hypothesis.
 - [docs/MODEL_CARD.md](docs/MODEL_CARD.md): intended use, limits, what I would do with production data.
-- [docs/INTERVIEW_STORY.md](docs/INTERVIEW_STORY.md): the project told in problem → result order.
 
 ## Licence and attribution
 
